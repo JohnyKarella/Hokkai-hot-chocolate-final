@@ -99,8 +99,11 @@
   }
   collect();
   const vis = (el) => !el.closest('[hidden]');
+  // on touch screens the page is scrolled by the phone itself, a moment ahead of any script:
+  // headings and photos moved by script would tremble there, so they stay still
+  const touch = window.matchMedia('(hover: none)').matches;
   function parallax() {
-    if (reduce) return;
+    if (reduce || touch) return;
     const vh = window.innerHeight;
     for (const o of pxEls) {
       if (!vis(o.el)) continue;
@@ -119,9 +122,13 @@
   }
 
   /* ---------- loop ---------- */
+  // only work when the page has actually moved (no layout reads on still frames)
+  let lastY = -1, lastW = -1, settle = 0;
+  window.addEventListener('resize', () => { lastW = -1; });
   function loop() {
-    placeTop();
-    parallax();
+    const y = window.scrollY, w = window.innerWidth;
+    if (y !== lastY || w !== lastW) { lastY = y; lastW = w; settle = 6; }
+    if (settle > 0) { settle--; placeTop(); parallax(); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
