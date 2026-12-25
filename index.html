@@ -15,10 +15,32 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600&family=Manrope:wght@400;500;600;700;800&family=Anton&family=Inter:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="stylesheet" href="assets/css/flavour-showcase.css" />
-  <link rel="stylesheet" href="assets/css/v2.css" />
-  <link rel="stylesheet" href="assets/css/v3.css" />
+  <!-- phones: one steady screen height. The browser's bar hides and shows while you scroll; without this,
+       everything sized by the screen height would change with it and the page would jump. Keep it above the CSS. -->
+  <script>
+    (function () {
+      var d = document.documentElement, n = navigator, w = 0;
+      if (!(/iPhone|iPad|iPod|Android/i.test(n.userAgent) || (/Mac/.test(n.platform) && n.maxTouchPoints > 1) || (window.matchMedia && matchMedia('(hover: none)').matches))) { d.classList.add('can-hover'); return; }   /* a mouse: hover effects on */
+      function set() {
+        var t = document.createElement('div');
+        t.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+        d.appendChild(t); var h = t.offsetHeight || window.innerHeight;
+        t.style.height = '100lvh'; var big = t.offsetHeight || h; d.removeChild(t);
+        if (!h) return;
+        w = window.innerWidth;
+        d.style.setProperty('--vh', h / 100 + 'px');
+        d.style.setProperty('--bar', Math.max(120, big - h) + 'px');   /* room behind the bar for full-screen pictures */
+      }
+      set();
+      document.addEventListener('DOMContentLoaded', set);
+      window.addEventListener('resize', function () { if (window.innerWidth !== w) set(); });   /* only when the phone is turned */
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=12" />
+  <link rel="stylesheet" href="assets/css/flavour-showcase.css?v=12" />
+  <link rel="stylesheet" href="assets/css/v2.css?v=12" />
+  <link rel="stylesheet" href="assets/css/v3.css?v=12" />
+  <link rel="stylesheet" href="assets/css/v12.css?v=12" />
 </head>
 
 <body data-theme="choc">
@@ -76,7 +98,7 @@
 
 
   <!-- switch to the Ice Cream website (far right corner) — change the address in href; the second one is in the mobile menu below -->
-  <a class="icesw js-ice-link" href="https://hokkai-ice-cream-final.onrender.com/"
+  <a class="icesw js-ice-link" href="../hokkai-ice-cream/index.html"
     aria-label="Explore our Ice Cream — switch to the HOKKAI Ice Cream website">
     <span class="icesw__ico" aria-hidden="true">
       <svg viewBox="0 0 40 40">
@@ -125,7 +147,7 @@
       <div class="mnav__cta">
         <button data-checkout class="mnav__btn mnav__btn--checkout js-cart-btn">Checkout<b
             class="cartbtn__n js-cart-count" aria-label="items in your bag">0</b></button>
-        <a href="https://hokkai-ice-cream-final.onrender.com/" class="mnav__btn mnav__btn--ice js-ice-link"><svg viewBox="0 0 40 40">
+        <a href="../hokkai-ice-cream/index.html" class="mnav__btn mnav__btn--ice js-ice-link"><svg viewBox="0 0 40 40">
             <defs>
               <linearGradient id="mnavCone" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stop-color="#e3a95c" />
@@ -1099,18 +1121,18 @@ Note: {note}</pre>
   <div class="scrim" id="scrim"></div>
 
   <!-- scripts: motion, cart and forms only — no text or pictures inside -->
-  <script src="assets/js/page.js"></script>
-  <script src="assets/js/promise.js"></script>
-  <script src="assets/js/process-zoom.js"></script>
-  <script src="assets/js/hero-video.js"></script>
-  <script src="assets/js/flavour-showcase.js"></script>
-  <script src="assets/js/cart.js"></script>
-  <script src="assets/js/occasions.js"></script>
-  <script src="assets/js/footer.js"></script>
-  <script src="assets/js/sections.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/enquiry.js"></script>
-  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/page.js?v=12"></script>
+  <script src="assets/js/promise.js?v=12"></script>
+  <script src="assets/js/process-zoom.js?v=12"></script>
+  <script src="assets/js/hero-video.js?v=12"></script>
+  <script src="assets/js/flavour-showcase.js?v=12"></script>
+  <script src="assets/js/cart.js?v=12"></script>
+  <script src="assets/js/occasions.js?v=12"></script>
+  <script src="assets/js/footer.js?v=12"></script>
+  <script src="assets/js/sections.js?v=12"></script>
+  <script src="assets/js/main.js?v=12"></script>
+  <script src="assets/js/enquiry.js?v=12"></script>
+  <script src="assets/js/ui.js?v=12"></script>
 </body>
 
 </html>
