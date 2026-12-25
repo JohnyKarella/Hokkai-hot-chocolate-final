@@ -38,11 +38,11 @@ body::after { background: linear-gradient(180deg, #fdf6e8, #eef0d2); }
 .header__inner { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 .header__inner::before, .header.is-scrolled .header__inner::before { background: rgba(255, 252, 247, .86); }
 .logo__img { height: 42px; }
-.logo:hover .logo__img { transform: scale(1.05); }
+.logo:hover:where(.can-hover *) .logo__img { transform: scale(1.05); }
 .loader__mark { width: min(210px, 52vw); }
 /* one plain button, no icon; the little number only appears when the bag is not empty */
 .checkoutbtn { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 20px; border-radius: 100px; background: var(--btn); color: var(--btn-ink); font-size: 13px; font-weight: 700; letter-spacing: .02em; line-height: 1; white-space: nowrap; box-shadow: 0 12px 24px -14px rgba(74, 36, 19, .8); transition: transform .5s var(--ease), background .4s; }
-.checkoutbtn:hover { background: #6a371f; transform: translateY(-1px); }
+.checkoutbtn:hover:where(.can-hover *) { background: #6a371f; transform: translateY(-1px); }
 .checkoutbtn .cartbtn__n { position: absolute; right: -4px; top: -6px; box-shadow: 0 0 0 2px #fffcf7; }
 .navlink:focus-visible, .checkoutbtn:focus-visible, .hicon:focus-visible, .logo:focus-visible, .burger:focus-visible, .mnav__btn:focus-visible, .occ3 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .hicon { display: none; }
@@ -88,9 +88,9 @@ body::after { background: linear-gradient(180deg, #fdf6e8, #eef0d2); }
 
 /* ---------- 3. hamburger menu ---------- */
 .mnav { grid-template-rows: auto auto; align-content: space-between; gap: 22px; overflow-y: auto; padding-top: calc(var(--head-h) + 34px); }
-.mnav__link { padding: clamp(12px, 2.6vh, 22px) 0; }
-.mnav__link span { font-size: clamp(34px, min(11vw, 6.4vh), 60px); }
-.mnav__cta { display: grid; gap: 12px; margin-top: clamp(18px, 3.4vh, 32px); opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.mnav__link { padding: clamp(12px, calc(var(--vh, 1vh) * 2.6), 22px) 0; }
+.mnav__link span { font-size: clamp(34px, min(11vw, calc(var(--vh, 1vh) * 6.4)), 60px); }
+.mnav__cta { display: grid; gap: 12px; margin-top: clamp(18px, calc(var(--vh, 1vh) * 3.4), 32px); opacity: 0; transform: translateY(24px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
 body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s; }
 .mnav__btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 22px; border-radius: 100px; font-size: 17px; font-weight: 800; letter-spacing: -.005em; }
 .mnav__btn--checkout { background: var(--btn); color: var(--btn-ink); box-shadow: 0 18px 34px -18px rgba(74, 36, 19, .8); }
@@ -102,9 +102,9 @@ body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s;
 @media (min-width: 560px) and (max-width: 860px) { .mnav__cta { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- 4. the process: about twice the scroll, so the film glides ---------- */
-.pz, .pz { height: 820vh; height: 820svh; }
+.pz, .pz { height: calc(var(--vh, 1vh) * 820); height: calc(var(--vh, 1vh) * 820); }
 .pz--choc .pz__win { background: #f3e3cf; }
-@media (max-width: 860px) { .pz { height: 720svh; } }
+@media (max-width: 860px) { .pz { height: calc(var(--vh, 1vh) * 720); } }
 .pz__introtext { color: #6f503d; }
 .pz--choc .pz__shade { opacity: calc(var(--open, 0) * var(--open, 0)); }   /* the shade belongs to the film, not to the light opening */
 
@@ -154,21 +154,21 @@ body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s;
 @media (max-width: 350px) { .flavour-showcase__cta--solid svg { display: none; } .flavour-showcase__cta--solid { padding: 0 13px !important; } .flavour-showcase__size { display: none; } }
 
 /* ---------- 6. Occasions: stir the cup ---------- */
-.occ3 { position: relative; height: calc(100vh + (var(--n, 3) - 1) * 120vh); height: calc(100svh + (var(--n, 3) - 1) * 120svh); --tint: #fbe7d1; }
-.occ3__pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; overflow: hidden; display: flex; align-items: center; padding-top: var(--head-h); isolation: isolate; }
+.occ3 { position: relative; height: calc(calc(var(--vh, 1vh) * 100) + (var(--n, 3) - 1) * calc(var(--vh, 1vh) * 120)); height: calc(calc(var(--vh, 1vh) * 100) + (var(--n, 3) - 1) * calc(var(--vh, 1vh) * 120)); --tint: #fbe7d1; }
+.occ3__pin { position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); height: calc(var(--vh, 1vh) * 100); min-height: 0; overflow: hidden; display: flex; align-items: center; padding-top: var(--head-h); isolation: isolate; }
 .occ3__tint { position: absolute; inset: 0; z-index: -1; background: var(--bg); }
 .occ3__tint::before { content: ''; position: absolute; inset: 0; background: radial-gradient(60% 78% at 71% 54%, var(--tint), transparent 74%); }
 .occ3__words { position: absolute; inset: 0; z-index: 0; display: grid; place-items: end center; pointer-events: none; overflow: hidden; }
 .occ3__words span { grid-area: 1 / 1; font-family: var(--sans); font-weight: 800; font-size: clamp(90px, 17vw, 300px); line-height: .78; letter-spacing: -.055em; color: color-mix(in srgb, var(--accent) 9%, transparent); transform: translateY(40%); opacity: 0; transition: transform 1.2s var(--ease), opacity .9s; white-space: nowrap; }
 .occ3__words span.is-on { transform: translateY(10%); opacity: 1; }
-.occ3__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 4vw, 70px); height: 100%; padding-top: 1vh; padding-bottom: 2vh; }
-.occ3__title { font-size: clamp(30px, min(3.4vw, 6vh), 54px); max-width: 520px; margin-bottom: clamp(14px, 3vh, 32px); }
+.occ3__grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 4vw, 70px); height: 100%; padding-top: calc(var(--vh, 1vh) * 1); padding-bottom: calc(var(--vh, 1vh) * 2); }
+.occ3__title { font-size: clamp(30px, min(3.4vw, calc(var(--vh, 1vh) * 6)), 54px); max-width: 520px; margin-bottom: clamp(14px, calc(var(--vh, 1vh) * 3), 32px); }
 .occ3__infos { display: grid; }
 .oinfo3 { grid-area: 1 / 1; pointer-events: none; }
 .oinfo3.is-on { pointer-events: auto; }
 .oinfo3__num { margin: 0 0 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
 .oinfo3__num span { color: var(--accent); }
-.oinfo3__name { font-size: clamp(26px, min(2.7vw, 5vh), 42px); line-height: 1.04; margin-bottom: 12px; }
+.oinfo3__name { font-size: clamp(26px, min(2.7vw, calc(var(--vh, 1vh) * 5)), 42px); line-height: 1.04; margin-bottom: 12px; }
 .oinfo3__name .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; }
 .oinfo3__name .w > span { display: inline-block; transform: translateY(115%) rotate(6deg); transition: transform .8s var(--ease) calc(var(--w) * .05s); }
 .oinfo3__text { margin: 0 0 16px; max-width: 430px; color: var(--soft); font-size: 16px; line-height: 1.55; }
@@ -179,27 +179,27 @@ body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s;
 .oinfo3__pairs small { width: 100%; font-size: 12.5px; font-weight: 700; color: var(--accent); }
 .occ3__pair { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 16px 4px 6px; border-radius: 100px; background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px var(--line); font-size: 13.5px; font-weight: 700; transition: transform .5s var(--ease), box-shadow .4s; }
 .occ3__pair img { width: 36px; height: 36px; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(92, 48, 22, .28)); transition: transform .5s var(--ease); }
-.occ3__pair:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px var(--accent); }
-.occ3__pair:hover img { transform: scale(1.16) rotate(-5deg); }
+.occ3__pair:hover:where(.can-hover *) { transform: translateY(-2px); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.occ3__pair:hover:where(.can-hover *) img { transform: scale(1.16) rotate(-5deg); }
 .oinfo3__foot { display: inline-flex; align-items: center; gap: 24px; }
 .oinfo3__price small { display: block; font-size: 12px; font-weight: 700; color: var(--soft); line-height: 1.2; }
 .oinfo3__price strong { font-size: 25px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.2; }
 /* three little cups to choose from */
-.occ3__list { list-style: none; margin: clamp(16px, 3.6vh, 38px) 0 0; padding: 0; display: flex; gap: clamp(12px, 1.6vw, 24px); }
+.occ3__list { list-style: none; margin: clamp(16px, calc(var(--vh, 1vh) * 3.6), 38px) 0 0; padding: 0; display: flex; gap: clamp(12px, 1.6vw, 24px); }
 .occ3__list button { display: grid; justify-items: center; gap: 8px; width: 92px; font-size: 12.5px; line-height: 1.25; font-weight: 700; color: var(--soft); transition: color .4s; }
 .occ3__list i { position: relative; width: 66px; height: 66px; padding: 7px; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--fill, 0) * 360deg), #fff 0); box-shadow: 0 14px 24px -16px rgba(92, 48, 22, .7), 0 0 0 1px var(--line); transition: transform .6s var(--ease); }
 .occ3__list i::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fffdfa; }
 .occ3__list img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
-.occ3__list button:hover i, .occ3__list .is-on i { transform: scale(1.07); }
-.occ3__list button.is-on, .occ3__list button:hover { color: var(--ink); }
+.occ3__list button:hover:where(.can-hover *) i, .occ3__list .is-on i { transform: scale(1.07); }
+.occ3__list button.is-on, .occ3__list button:hover:where(.can-hover *) { color: var(--ink); }
 /* the cup */
 .occ3__stage { position: relative; height: 100%; display: grid; place-items: center; }
-.occ3__cup { --d: min(74vh, 43vw, 720px); position: relative; z-index: 2; width: var(--d); height: var(--d); }
+.occ3__cup { --d: min(calc(var(--vh, 1vh) * 74), 43vw, 720px); position: relative; z-index: 2; width: var(--d); height: var(--d); }
 .occ3__china { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-26deg); transform-origin: 49% 49.4%; will-change: transform; }
 .occ3__shadow { position: absolute; left: 3%; top: 8%; width: 96%; height: 96%; border-radius: 50%; background: rgba(140, 86, 48, .42); filter: blur(34px); }
 .occ3__cv { position: absolute; left: 16.2%; top: 16.6%; width: 65.6%; height: 65.6%; border-radius: 50%; cursor: grab; touch-action: pan-y; }
 .occ3__cv:active { cursor: grabbing; }
-.occ3__ring { position: absolute; z-index: 1; left: 50%; top: 50%; width: calc(min(74vh, 43vw, 720px) * 1.2); aspect-ratio: 1; margin: calc(min(74vh, 43vw, 720px) * -.6) 0 0 calc(min(74vh, 43vw, 720px) * -.6); pointer-events: none; overflow: visible; }
+.occ3__ring { position: absolute; z-index: 1; left: 50%; top: 50%; width: calc(min(calc(var(--vh, 1vh) * 74), 43vw, 720px) * 1.2); aspect-ratio: 1; margin: calc(min(calc(var(--vh, 1vh) * 74), 43vw, 720px) * -.6) 0 0 calc(min(calc(var(--vh, 1vh) * 74), 43vw, 720px) * -.6); pointer-events: none; overflow: visible; }
 .occ3__ring text { font-family: var(--sans); font-size: 7.4px; font-weight: 800; letter-spacing: .3em; fill: color-mix(in srgb, var(--accent) 62%, transparent); }
 .occ3__steam { position: absolute; left: 50%; top: 14%; width: 40%; height: 34%; transform: translateX(-50%); pointer-events: none; }
 .occ3__steam i { position: absolute; bottom: 0; width: 26%; height: 100%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .5), transparent); filter: blur(12px); opacity: 0; animation: fsSteam 5.4s ease-in infinite; }
@@ -212,7 +212,7 @@ body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s;
 @media (max-width: 860px) {
   .occ3__tint::before { background: radial-gradient(110% 46% at 50% 27%, var(--tint), transparent 76%); }
   .occ3__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0; padding-top: 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); align-items: start; }
-  .occ3__stage { order: 1; height: calc(var(--dm) * 1.2 + 4px); --dm: min(35svh, 70vw, 440px); margin-top: 10px; }
+  .occ3__stage { order: 1; height: calc(var(--dm) * 1.2 + 4px); --dm: min(calc(var(--vh, 1vh) * 35), 70vw, 440px); margin-top: 10px; }
   .occ3__cup { --d: var(--dm); }
   .occ3__ring { width: calc(var(--dm) * 1.2); margin: calc(var(--dm) * -.6) 0 0 calc(var(--dm) * -.6); }
   .occ3__copy { order: 2; height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 4px; }
@@ -220,7 +220,7 @@ body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s;
   .occ3__infos { width: 100%; max-width: 480px; }
   .oinfo3 { display: grid; justify-items: center; align-content: start; }
   .oinfo3__num { margin-bottom: 4px; font-size: 11.5px; }
-  .oinfo3__name { font-size: clamp(25px, min(7.4vw, 3.9svh), 40px); margin-bottom: 4px; }
+  .oinfo3__name { font-size: clamp(25px, min(7.4vw, calc(var(--vh, 1vh) * 3.9)), 40px); margin-bottom: 4px; }
   .oinfo3__text { font-size: 14.5px; line-height: 1.45; margin-bottom: 10px; }
   .oinfo3__pairs { justify-content: center; gap: 6px; margin-bottom: 12px; }
   .occ3__pair { font-size: 12.5px; padding-right: 12px; gap: 5px; }
@@ -234,18 +234,18 @@ body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s;
 }
 @media (max-width: 400px) { .occ3__list { padding-right: 58px; gap: 12px; } }
 @media (min-width: 600px) and (max-width: 860px) and (min-height: 900px) {
-  .occ3__stage { --dm: min(39svh, 74vw, 540px); }
+  .occ3__stage { --dm: min(calc(var(--vh, 1vh) * 39), 74vw, 540px); }
   .occ3__infos { max-width: 560px; margin-top: 14px; }
   .oinfo3__name { font-size: 44px; margin-bottom: 8px; } .oinfo3__text { font-size: 17px; margin-bottom: 16px; } .oinfo3__num { font-size: 13px; }
   .oinfo3__pairs { margin-bottom: 20px; } .occ3__pair { font-size: 14.5px; }
   .occ3__list i { width: 74px; height: 74px; padding: 7px; }
 }
-@media (max-width: 860px) and (max-height: 720px) { .oinfo3__pairs { display: none; } }
-@media (max-width: 860px) and (max-height: 600px) { .occ3__stage { --dm: min(40svh, 60vw); } .oinfo3__text { display: none; } }
+@media (max-width: 860px) and (max-height: 720px) and (hover: hover), (max-width: 860px) and (max-device-height: 900px) and (hover: none) { .oinfo3__pairs { display: none; } }
+@media (max-width: 860px) and (max-height: 600px) and (hover: hover), (max-width: 860px) and (max-device-height: 780px) and (hover: none) { .occ3__stage { --dm: min(calc(var(--vh, 1vh) * 40), 60vw); } .oinfo3__text { display: none; } }
 /* phones and tablets held sideways: cup beside the words again */
 @media (max-width: 860px) and (orientation: landscape) and (max-height: 520px) {
   .occ3__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; align-items: center; }
-  .occ3__stage { order: 2; --dm: min(66svh, 36vw); height: 100%; } .occ3__copy { order: 1; justify-content: center; }
+  .occ3__stage { order: 2; --dm: min(calc(var(--vh, 1vh) * 66), 36vw); height: 100%; } .occ3__copy { order: 1; justify-content: center; }
   .occ3__list { display: none; }
 }
 
@@ -265,3 +265,67 @@ body.menu-open .mnav__cta { opacity: 1; transform: none; transition-delay: .42s;
 .enq .chip input:checked + .chip__in svg { background: var(--btn); color: var(--btn-ink); }
 
 @media (prefers-reduced-motion: reduce) { .occ3__steam i, .occ3__hint svg { animation: none !important; } }
+
+
+/* =============================================================
+   HOKKAI Hot Chocolate — v12: steady, smooth scrolling on iPhone, iPad, Android and computers
+   Works together with the small script in the <head> of index.html, which keeps one
+   steady screen height (--vh) while the phone's browser bar hides and shows.
+============================================================= */
+
+/* cuts the sides off without turning the page into a scroll box of its own */
+@supports (overflow: clip) { body { overflow-x: clip; } }
+
+/* sections out of sight rest (main.js adds .is-off), and so does the hidden loader */
+.is-off, .is-off::before, .is-off::after, .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
+.loader.is-hidden .loader__mark { animation: none; }
+
+/* quick taps on + / − and the arrows never zoom the page */
+a, button, label, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+/* ---------- the process ---------- */
+/* the glow at the edges is painted once and only fades (process-zoom.js), not redrawn on every frame */
+.pz { --soft: var(--ink); }
+.pz__ring, .pz--choc .pz__ring { opacity: 0; will-change: opacity; box-shadow: inset 0 0 120px 24px rgba(255, 240, 220, .4); }
+.pz__bar { transform: scaleX(0); will-change: transform; }
+
+/* ---------- Take home: the products move with transform only (flavour-showcase.js) ---------- */
+.flavour-showcase { touch-action: pan-y; }
+.flavour-showcase > :not(dialog), .flavour-showcase > :not(dialog) * { touch-action: pan-y; }
+.flavour-showcase.is-live .flavour-showcase__item { left: 0; bottom: 0; transition: filter .5s; will-change: transform, opacity; -webkit-user-select: none; user-select: none; }
+.flavour-showcase.is-live .flavour-showcase__item img { -webkit-user-drag: none; -webkit-touch-callout: none; animation: fsFloat 6s var(--ease-io) infinite alternate; }
+.flavour-showcase.is-drag, .flavour-showcase.is-drag * { cursor: grabbing !important; }
+.flavour-showcase__headline-text { will-change: transform, opacity; }
+
+@media (hover: none) {
+  /* pinned screens reach behind the browser bar (--bar), so no strip shows when it slides away; words stay above it */
+  .pz__stage, .occ3__pin { --tb: var(--bar, 0px); height: calc(calc(var(--vh, 1vh) * 100) + var(--tb)); padding-bottom: var(--tb); }
+  .occ3__words { bottom: var(--tb); overflow: visible; }
+  .pz__intro { margin-bottom: var(--tb); }
+  /* no blur filters to redraw while things move */
+  .flavour-showcase.is-live .flavour-showcase__item { filter: none; transition: none; }
+  .pz__intro .label, .pz__card, .flavour-showcase__thumbs { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .pz__card, .pz--choc .pz__card { background: rgba(255, 252, 247, .94); }
+  /* the wave edges keep their shape; the colour waves on them still roll */
+  .hero, .foot { animation: none; }
+  /* iPhone zooms the whole page into any field with letters under 16px */
+  .field input, .field textarea, .field select, .co .field input, .co .field textarea, .co .field select { font-size: 16px; }
+}
+@media (hover: none) and (max-width: 860px) { .pz__card, .pz__steps { margin-bottom: var(--tb); } }
+@media (hover: none) and (min-width: 861px) { .pz__card, .pz__steps { margin-top: calc(var(--tb) * -.5); } }
+
+/* full-screen enquiry on phones: always exactly as tall as what you see */
+@supports (height: 100dvh) {
+  @media (max-width: 860px) { .panel { height: 100dvh; max-height: 100dvh; } .enq { height: 100%; max-height: 100%; } }
+}
+
+@media (prefers-reduced-motion: reduce) { .flavour-showcase.is-live .flavour-showcase__item img { animation: none; } }
+
+/* larger phones (iPhone Plus / Pro Max …): arrows and Add to cart share one line, so nothing sits on the size tag.
+   Details still open with a tap on the cup, as on smaller phones */
+@media (min-width: 421px) and (max-width: 600px) {
+  .flavour-showcase__controls { flex-wrap: nowrap; }
+  .flavour-showcase__cta[data-fs-open], .flavour-showcase__counter { display: none; }
+}
+/* one soft shadow instead of two while the pictures move */
+@media (hover: none) { .flavour-showcase__item img { filter: drop-shadow(0 20px 20px rgba(92, 48, 22, .28)); } }
