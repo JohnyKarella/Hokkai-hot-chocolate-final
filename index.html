@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HOKKAI Chocolat — Hot Chocolate</title>
+  <meta name="description"
+    content="HOKKAI Chocolat — hot chocolate made from 100% pure cacao, in three varieties (100%, 85%, 51%), single origin Venezuela. Poured daily in Bengaluru." />
+  <meta name="theme-color" content="#f6b878" />
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 30 30'%3E%3Crect x='-3' y='-3' width='30' height='30' rx='9' fill='%23f6b878'/%3E%3Cg fill='none' stroke='%233d2418' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 10h12v4a6 6 0 0 1-12 0v-4Z'/%3E%3Cpath d='M17 11.5h1.5a2.5 2.5 0 0 1 0 5H16.6'/%3E%3Cpath d='M9 3.5c-1 1.2 1 2 0 3.2M13 3.5c-1 1.2 1 2 0 3.2'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,500;1,8..60,600&family=Manrope:wght@400;500;600;700;800&family=Anton&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/flavour-showcase.css" />
+  <link rel="stylesheet" href="assets/css/v2.css" />
+  <link rel="stylesheet" href="assets/css/v3.css" />
+</head>
+
+<body data-theme="choc">
+
+  <!-- ============================================================
+       HOW TO EDIT: every text, price and picture of this website is in THIS file.
+       Change the words between the tags, or the file name in src="…". The JS files hold no content.
+  ============================================================ -->
+
+  <!-- CONTACT — change it once here; it is used in the menu, enquiry, footer, WhatsApp and e-mail links
+       (the short opening-hours line in the footer is written in the footer) -->
+  <div id="siteContact" hidden>
+    <span data-phone>+91 00000 00000</span>
+    <span data-email>hello@hokkai.in</span>
+    <span data-hours>Pouring today · 4 pm – 11 pm · Bengaluru</span>
+  </div>
+
+  <!-- loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader__mark" src="assets/img/brand/hokkai-logo.png" alt="" width="419" height="200" />
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- header — computer: About · Enquiry · LOGO · Find Us · [Checkout]   (+ the Ice Cream button, far right)
+       phone / tablet: Ice Cream button · About icon · LOGO · Find Us icon · hamburger -->
+  <header class="header" id="header">
+    <nav class="header__inner" aria-label="Main">
+      <div class="header__side header__side--left">
+        <a href="#" class="navlink" data-to="promise"><span class="navlink__roll">About</span></a>
+        <button class="navlink" data-open="enquiry"><span class="navlink__roll">Enquiry</span></button>
+      </div>
+      <a href="#" class="hicon hicon--about" data-to="promise" aria-label="About us"><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <circle cx="12" cy="12" r="8.6" />
+          <path d="M12 11.2v5" />
+          <path d="M12 7.9h.01" />
+        </svg></a>
+      <a href="#top" class="logo" aria-label="Hokkai Gelato — home">
+        <img class="logo__img" src="assets/img/brand/hokkai-logo.png" alt="Hokkai Gelato" width="419" height="200" />
+      </a>
+      <a href="#" class="hicon hicon--find" data-to="find" aria-label="Find us"><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" />
+          <circle cx="12" cy="10" r="2.4" />
+        </svg></a>
+      <div class="header__side header__side--right">
+        <a href="#" class="navlink" data-to="find"><span class="navlink__roll">Find Us</span></a>
+        <button class="checkoutbtn js-cart-btn" data-checkout aria-controls="checkout">Checkout<b
+            class="cartbtn__n js-cart-count" aria-label="items in your bag">0</b></button>
+      </div>
+      <button class="burger" id="burger" aria-label="Open menu" data-open-label="Open menu"
+        data-close-label="Close menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
+    </nav>
+  </header>
+
+
+  <!-- switch to the Ice Cream website (far right corner) — change the address in href; the second one is in the mobile menu below -->
+  <a class="icesw js-ice-link" href="../hokkai-ice-cream/index.html"
+    aria-label="Explore our Ice Cream — switch to the HOKKAI Ice Cream website">
+    <span class="icesw__ico" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <defs>
+          <linearGradient id="iswCone" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#e3a95c" />
+            <stop offset="1" stop-color="#b9772f" />
+          </linearGradient>
+        </defs>
+        <path class="icesw__cone" d="M12.5 19.5h15L20 37Z" fill="url(#iswCone)" />
+        <path d="m14.6 22.5 9.3 5M16.4 27l6-3.2M13.8 21.5l11.8 6.6" stroke="#8a5420" stroke-width=".9" opacity=".55"
+          fill="none" />
+        <g class="icesw__scoop">
+          <circle cx="20" cy="14" r="8.2" fill="#f6c3cd" />
+          <path
+            d="M11.8 15.5c1.2 2.2 2.6 2.4 3.4 4.6.7-1.8 2.4-2.5 3.7-1 .9 1.4 2.7 1.7 3.8.1 1.2-1.6 2.9-1.2 3.6.7.9-2.2 2.2-2.3 3-4.4"
+            fill="#f6c3cd" />
+          <circle cx="17" cy="11" r="2.2" fill="#fff" opacity=".55" />
+          <path class="icesw__cherry" d="M20 6.2c.6-2 1.8-3 3.4-3.4" stroke="#5b7a2e" stroke-width="1.1" fill="none"
+            stroke-linecap="round" />
+          <circle class="icesw__cherry" cx="20" cy="6.4" r="2" fill="#d7354a" />
+        </g>
+      </svg>
+    </span>
+    <span class="icesw__txt"><small>New · Hokkai gelato</small><b>Explore our Ice Cream</b></span>
+    <span class="icesw__drips" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="icesw__sprinkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </a>
+
+  <!-- mobile menu -->
+  <div class="mnav" id="mnav" aria-hidden="true">
+    <div class="mnav__bg" aria-hidden="true"></div>
+    <nav class="mnav__links" aria-label="Menu">
+      <a href="#" data-to="promise" class="mnav__link"><small>01</small><span>About</span><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></a>
+      <button data-open="enquiry" class="mnav__link"><small>02</small><span>Enquiry</span><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></button>
+      <a href="#" data-to="find" class="mnav__link"><small>03</small><span>Find Us</span><svg viewBox="0 0 24 24"
+          aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></a>
+      <div class="mnav__cta">
+        <button data-checkout class="mnav__btn mnav__btn--checkout js-cart-btn">Checkout<b
+            class="cartbtn__n js-cart-count" aria-label="items in your bag">0</b></button>
+        <a href="../hokkai-ice-cream/index.html" class="mnav__btn mnav__btn--ice js-ice-link"><svg viewBox="0 0 40 40">
+            <defs>
+              <linearGradient id="mnavCone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e3a95c" />
+                <stop offset="1" stop-color="#b9772f" />
+              </linearGradient>
+            </defs>
+            <path class="icesw__cone" d="M12.5 19.5h15L20 37Z" fill="url(#mnavCone)" />
+            <path d="m14.6 22.5 9.3 5M16.4 27l6-3.2M13.8 21.5l11.8 6.6" stroke="#8a5420" stroke-width=".9" opacity=".55"
+              fill="none" />
+            <g class="icesw__scoop">
+              <circle cx="20" cy="14" r="8.2" fill="#f6c3cd" />
+              <path
+                d="M11.8 15.5c1.2 2.2 2.6 2.4 3.4 4.6.7-1.8 2.4-2.5 3.7-1 .9 1.4 2.7 1.7 3.8.1 1.2-1.6 2.9-1.2 3.6.7.9-2.2 2.2-2.3 3-4.4"
+                fill="#f6c3cd" />
+              <circle cx="17" cy="11" r="2.2" fill="#fff" opacity=".55" />
+              <path class="icesw__cherry" d="M20 6.2c.6-2 1.8-3 3.4-3.4" stroke="#5b7a2e" stroke-width="1.1" fill="none"
+                stroke-linecap="round" />
+              <circle class="icesw__cherry" cx="20" cy="6.4" r="2" fill="#d7354a" />
+            </g>
+          </svg>Explore our Ice Cream</a>
+      </div>
+    </nav>
+    <div class="mnav__foot">
+      <p class="mnav__label">Say hello</p>
+      <a class="js-phone" href="#"></a>
+      <a class="js-email" href="#"></a>
+      <p class="mnav__hours js-hours"></p>
+    </div>
+  </div>
+
+  <!-- back to top: a cup that fills as you scroll -->
+  <button class="totop" id="totop" aria-label="Back to top">
+    <svg class="totop__ring" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29" />
+      <circle class="totop__bar" cx="32" cy="32" r="29" />
+    </svg>
+    <svg class="totop__ico totop__ico--choc" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <clipPath id="ttCup">
+          <path d="M19 27h24v8a12 12 0 0 1-24 0Z" />
+        </clipPath>
+      </defs>
+      <path class="totop__steam" d="M27 22c-2-2.4 2-3.6 0-6M32 22c-2-2.4 2-3.6 0-6M37 22c-2-2.4 2-3.6 0-6" />
+      <g clip-path="url(#ttCup)">
+        <rect class="totop__fill totop__liquid" x="16" y="27" width="30" height="22" />
+      </g>
+      <path d="M19 27h24v8a12 12 0 0 1-24 0Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path d="M43 29.5h2.2a3.6 3.6 0 0 1 0 7.2h-3" fill="none" stroke="currentColor" stroke-width="1.8" />
+      <path d="M16 48.5h30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      <path class="totop__arrow" d="M32 42V30m-5 5 5-5 5 5" />
+    </svg>
+    <span class="totop__tip">Back to top</span>
+  </button>
+
+  <main class="world" id="choc" data-world="choc">
+
+    <!-- ============================================================
+       1. HERO
+  ============================================================ -->
+    <section class="hero hero--choc" id="choc-top" data-hero>
+      <div class="hero__bg" aria-hidden="true"><i class="hero__blob b1"></i><i class="hero__blob b2"></i><i
+          class="hero__blob b3"></i><i class="hero__grain"></i></div>
+      <div class="hero__marquee" aria-hidden="true">
+        <div><span>Chocolat</span></div>
+      </div> <!-- the big outlined word behind the cup -->
+      <div class="hero__media">
+        <div class="hvid" data-hvid role="img"
+          aria-label="Milk and chocolate shavings pouring into a cup of HOKKAI hot chocolate">
+          <i class="hvid__glow" aria-hidden="true"></i>
+          <!-- hero film: webm, the same film as frames (iPhone / Safari), and the first picture -->
+          <video class="hvid__v" muted playsinline loop autoplay preload="auto" disablepictureinpicture
+            aria-hidden="true" data-webm="assets/video/hero-pour.webm"></video>
+          <canvas class="hvid__c" aria-hidden="true" data-frames="assets/video/hero-frames" data-count="288"
+            data-fps="20" data-pingpong="0"></canvas>
+          <img class="hvid__poster" src="assets/video/hero-poster.webp" alt="" aria-hidden="true">
+          <i class="hvid__shadow" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="hero__inner wrap">
+        <div class="hero__copy">
+          <p class="pilltag" data-rise><span class="tag">New</span>100% pure cacao hot chocolate</p>
+          <h1 class="display display--bold" data-rise>Liquid <em>velvet,</em> poured slow.</h1>
+          <p class="lead" data-rise>100% pure cacao powder, whisked slowly into steamed whole milk — in three
+            intensities: 100%, 85% and 51%.</p>
+          <div class="actions" data-rise>
+            <a class="btn btn--dark btn--lg" href="#choc-shop" data-jump>See the menu <svg class="arr"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg></a>
+          </div>
+          <ul class="hero__facts" data-rise>
+            <li><strong>100%</strong><span>pure cacao powder</span></li>
+            <li><strong>3</strong><span>varieties</span></li>
+            <li><strong>100·85·51</strong><span>% cacao</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="hero__badge" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <path id="hb-choc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1 -92 0" />
+          </defs><text>
+            <textPath href="#hb-choc" textLength="286" lengthAdjust="spacing">100% pure cacao · 3 varieties ·
+            </textPath>
+          </text>
+        </svg>
+        <span>100%</span>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
+      <div class="wave wave--hero" aria-hidden="true"></div>
+    </section>
+
+
+    <!-- ============================================================
+       2. ABOUT · single origin, three varieties
+  ============================================================ -->
+    <section class="promise promise--choc" id="choc-promise" data-promise="choc">
+      <div class="promise__bg" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wrap promise__grid">
+        <div class="promise__copy">
+          <div class="promise__head" data-reveal>
+            <p class="sorigin" aria-label="Single Origin">
+              <span class="sorigin__bean" aria-hidden="true"><svg viewBox="0 0 40 40">
+                  <defs>
+                    <radialGradient id="beanG" cx="35%" cy="30%" r="75%">
+                      <stop offset="0" stop-color="#a5643b" />
+                      <stop offset=".55" stop-color="#5e2f17" />
+                      <stop offset="1" stop-color="#2c140a" />
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="20" cy="20" rx="11" ry="16" fill="url(#beanG)" />
+                  <path d="M20 5.5c-3.6 4.6-3.6 24.4 0 29" fill="none" stroke="#2a1309" stroke-width="1.6"
+                    stroke-linecap="round" />
+                  <ellipse cx="15.5" cy="13" rx="2.4" ry="4.6" fill="#fff" opacity=".18" />
+                </svg><i></i><i></i><i></i></span>
+              <b class="sorigin__word">Single Origin</b>
+              <svg class="sorigin__drip" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true">
+                <path
+                  d="M0 0h240v6c-8 0-10 3-12 9-2 7-8 7-9 0-1-6-4-8-12-8H120c-6 0-8 2-9 10s-3 18-7 18-6-10-7-18-3-10-10-10H52c-6 0-8 3-9 7-1 5-6 5-7 0s-3-7-9-7H0Z" />
+              </svg>
+            </p>
+            <h2 class="h2">One cacao, <em>three ways</em></h2>
+          </div>
+          <div class="ppure" data-reveal>
+            <b class="ppure__big"><span class="js-count">100</span><small>%</small></b>
+            <div>
+              <p class="ppure__small">Pure cacao powder</p>
+              <p class="ppure__text">Nothing but cacao — no fillers, no added flavour, no shortcuts. Whisked into
+                steamed whole milk, cup by cup.</p>
+            </div>
+          </div>
+          <div class="pvars" role="tablist" aria-label="Choose a variety" data-reveal>
+            <!-- one button = one variety: number, name, line -->
+            <button class="pvar" role="tab">
+              <b class="pvar__pct">100<small>%</small></b>
+              <span class="pvar__txt"><strong>Intense</strong><small>Bold, deep and unsweetened — for true dark
+                  lovers.</small></span>
+              <i class="pvar__bar" aria-hidden="true"></i>
+            </button>
+            <button class="pvar" role="tab">
+              <b class="pvar__pct">85<small>%</small></b>
+              <span class="pvar__txt"><strong>Rich</strong><small>Round and balanced, gently sweet. Our
+                  signature.</small></span>
+              <i class="pvar__bar" aria-hidden="true"></i>
+            </button>
+            <button class="pvar" role="tab">
+              <b class="pvar__pct">51<small>%</small></b>
+              <span class="pvar__txt"><strong>Smooth</strong><small>Mellow, milky and comforting — loved by
+                  kids.</small></span>
+              <i class="pvar__bar" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="promise__visual promise__visual--cup" data-reveal>
+          <div class="promise__disc" aria-hidden="true"></div>
+          <div class="pbig" aria-hidden="true"></div> <!-- the big % is filled from the varieties on the left -->
+          <figure class="pchip c1" aria-hidden="true"><img src="assets/img/choc-cacao.jpg" alt="" loading="lazy">
+          </figure>
+          <div class="porigin">
+            <span class="porigin__pin" aria-hidden="true"><svg viewBox="0 0 24 24">
+                <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg></span>
+            <span class="porigin__txt"><small>Origin Variety</small><b>: <span data-letters>VENEZUELA</span></b></span>
+          </div>
+          <div class="pelems" aria-hidden="true">
+            <img class="pel pel--pod" src="assets/img/elements/cacao-pod.webp" alt="" loading="lazy">
+            <img class="pel pel--beans" src="assets/img/elements/cacao-beans.webp" alt="" loading="lazy">
+            <img class="pel pel--nib" src="assets/img/elements/cacao-nib.webp" alt="" loading="lazy">
+            <img class="pel pel--nib2" src="assets/img/elements/cacao-nib.webp" alt="" loading="lazy">
+            <img class="pel pel--curl" src="assets/img/elements/shaving-1.webp" alt="" loading="lazy">
+            <img class="pel pel--curl2" src="assets/img/elements/shaving-2.webp" alt="" loading="lazy">
+            <i class="pel-dust"></i><i class="pel-dust"></i><i class="pel-dust"></i><i class="pel-dust"></i><i
+              class="pel-dust"></i>
+          </div>
+          <figure class="pchip c2" aria-hidden="true"><img src="assets/img/choc-bar.jpg" alt="" loading="lazy"></figure>
+          <div class="pmug">
+            <svg class="pmug__steam" viewBox="0 0 200 160" aria-hidden="true">
+              <path d="M60 150c-14-18 14-28 0-48s10-30 0-44" />
+              <path d="M100 146c-14-18 14-28 0-48s10-30 0-44" />
+              <path d="M140 150c-14-18 14-28 0-48s10-30 0-44" />
+            </svg>
+            <img class="pmug__img" src="assets/img/p/choc-mug-cut.webp"
+              alt="A glass mug of HOKKAI hot chocolate topped with cocoa cream and chocolate shavings" loading="lazy">
+            <i class="pmug__shadow" aria-hidden="true"></i>
+          </div>
+          <p class="pcup__tag" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+       3. THE PROCESS · the film that plays as you scroll
+  ============================================================ -->
+    <!-- film: folder of numbered pictures (f001.webp …). data-frames = wide screens, data-frames-phone = upright phones -->
+    <section class="pz pz--choc" id="choc-process" data-pz="choc" data-frames="assets/video-frames/choc"
+      data-frames-phone="assets/video-frames/choc_m" data-count="413">
+      <div class="pz__stage">
+        <div class="pz__floats" aria-hidden="true"></div>
+        <div class="pz__win"><canvas class="pz__canvas" role="img"
+            aria-label="The process, from cacao pod to cup"></canvas><i class="pz__ring" aria-hidden="true"></i><i
+            class="pz__bar" aria-hidden="true"></i></div>
+        <div class="pz__shade" aria-hidden="true"></div>
+        <p class="pz__load" aria-hidden="true"><span>Loading the film</span><b>0%</b></p>
+        <div class="pz__intro">
+          <p class="label">The process</p>
+          <h2 class="pz__headline">Bean <em>to cup</em></h2>
+          <p class="pz__introtext">Six patient steps between a ripe cacao pod and the cup in your hands. Scroll to play
+            the film.</p>
+          <p class="pz__cue"><span></span>Scroll to play the film</p>
+        </div>
+
+        <!-- THE STEPS — edit here. The card, the dots and the small floating pictures are made from this list.
+         data-from = the film picture number where the step begins -->
+        <ul class="pz__data" hidden>
+          <li data-from="0">
+            <img src="assets/img/process/choc-01.jpg" alt="" loading="lazy" />
+            <h3>The Pod</h3>
+            <p>Ripe Venezuelan cacao, opened by hand.</p>
+            <strong>1</strong> <small>single origin</small>
+          </li>
+          <li data-from="107">
+            <img src="assets/img/process/choc-02.jpg" alt="" loading="lazy" />
+            <h3>The Nibs</h3>
+            <p>Fermented, sun-dried, roasted and cracked.</p>
+            <strong>135 °C</strong> <small>slow roast</small>
+          </li>
+          <li data-from="180">
+            <img src="assets/img/process/choc-03.jpg" alt="" loading="lazy" />
+            <h3>The Drops</h3>
+            <p>Stone-ground on granite, then set into dark drops.</p>
+            <strong>72 hrs</strong> <small>on stone</small>
+          </li>
+          <li data-from="200">
+            <img src="assets/img/process/choc-04.jpg" alt="" loading="lazy" />
+            <h3>The Melt</h3>
+            <p>Stirred back into warm, glossy liquid cacao.</p>
+            <strong>3</strong> <small>varieties</small>
+          </li>
+          <li data-from="241">
+            <img src="assets/img/process/choc-05.jpg" alt="" loading="lazy" />
+            <h3>Shaved</h3>
+            <p>Set once more, then shaved into fine dark curls.</p>
+            <strong>100%</strong> <small>pure cacao</small>
+          </li>
+          <li data-from="327">
+            <img src="assets/img/process/choc-06.jpg" alt="" loading="lazy" />
+            <h3>Ready to Sip</h3>
+            <p>Shavings on top. Hold it warm.</p>
+            <strong>300 ml</strong> <small>per cup</small>
+          </li>
+        </ul>
+
+        <article class="pz__card" aria-live="polite">
+          <p class="pz__num"><b class="js-pz-num"></b> / <span class="js-pz-total"></span></p>
+          <h3 class="pz__title js-pz-title"></h3>
+          <p class="pz__line js-pz-line"></p>
+          <p class="pz__stat"><strong class="js-pz-stat"></strong> <span class="js-pz-stat2"></span></p>
+        </article>
+        <ol class="pz__steps"></ol>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+       4. TAKE HOME · the products
+  ============================================================ -->
+    <section class="flavour-showcase" id="choc-shop" aria-roledescription="carousel"
+      aria-label="HOKKAI hot chocolate — take home">
+      <div class="flavour-showcase__top">
+        <p class="flavour-showcase__kicker">Take home</p>
+        <h2 class="flavour-showcase__title">The pour, <em>for your kitchen</em></h2>
+      </div>
+
+      <!-- THE PRODUCTS — edit here. One <article> = one product; copy a block to add one, delete a block to remove one.
+       img = transparent PNG / WebP · p-word = the big word behind the cup
+       data-price = used only for the totals in Checkout (it is not shown in this section)
+       data-background / data-accent / data-text = backdrop, big word and text colours -->
+      <div class="flavour-showcase__data" hidden>
+        <article data-id="signature-85" data-price="280" data-background="#f7ebdc" data-text="#33190d"
+          data-accent="#a9632f">
+          <img src="assets/img/products/signature.webp" alt="Signature 85%" loading="lazy" />
+          <h3 class="p-name">Signature 85%</h3>
+          <p class="p-word">Signature</p>
+          <p class="p-category">House Signature · 85% cacao</p>
+          <p class="p-tagline">Deep. Round. Velvety.</p>
+          <p class="p-size">250 ml cup</p>
+          <p class="p-description">Our 85% single-origin Venezuelan cacao whisked into steamed whole milk, poured into a
+            glazed two-tone mug and finished with a few mini marshmallows — the cup that made HOKKAI.</p>
+          <p class="p-ingredients">85% Venezuelan cacao, whole milk, raw cane sugar, mini marshmallows.</p>
+        </article>
+        <article data-id="velvet-51" data-price="240" data-background="#efdccb" data-text="#33190d"
+          data-accent="#9c6248">
+          <img src="assets/img/products/velvet.webp" alt="Velvet Cacao 51%" loading="lazy" />
+          <h3 class="p-name">Velvet Cacao 51%</h3>
+          <p class="p-word">Velvet</p>
+          <p class="p-category">Smooth · 51% cacao</p>
+          <p class="p-tagline">Mellow. Milky. Comforting.</p>
+          <p class="p-size">300 ml mug</p>
+          <p class="p-description">Our gentlest pour: 51% cacao, slow-steamed milk and a soft swirl of milk foam. Soft
+            enough for kids, rich enough for you.</p>
+          <p class="p-ingredients">51% Venezuelan cacao, whole milk, raw cane sugar.</p>
+        </article>
+        <article data-id="dark-100" data-price="320" data-background="#f3e7da" data-text="#33190d"
+          data-accent="#6b3a22">
+          <img src="assets/img/products/dark.webp" alt="100% Dark Pour" loading="lazy" />
+          <h3 class="p-name">100% Dark Pour</h3>
+          <p class="p-word">Dark</p>
+          <p class="p-category">Intense · 100% cacao</p>
+          <p class="p-tagline">Bold. Bittersweet. Unsweetened.</p>
+          <p class="p-size">200 ml cup</p>
+          <p class="p-description">Pure 100% cacao, poured slowly into a stoneware cup and flecked with stone-ground
+            chocolate. For true dark lovers.</p>
+          <p class="p-ingredients">100% Venezuelan cacao, whole milk. No added sugar.</p>
+        </article>
+        <article data-id="cocoa-cream" data-price="300" data-background="#f8efe3" data-text="#33190d"
+          data-accent="#94633f">
+          <img src="assets/img/products/cream.webp" alt="Cocoa Cream Mug" loading="lazy" />
+          <h3 class="p-name">Cocoa Cream Mug</h3>
+          <p class="p-word">Cream</p>
+          <p class="p-category">Classic · 85% cacao</p>
+          <p class="p-tagline">Frothy. Creamy. Classic.</p>
+          <p class="p-size">320 ml mug</p>
+          <p class="p-description">A round glass mug of frothy hot chocolate under a cloud of whipped cream and a
+            snowfall of cocoa.</p>
+          <p class="p-ingredients">85% cacao, whole milk, fresh cream, cocoa powder.</p>
+        </article>
+        <article data-id="marshmallow-melt" data-price="290" data-background="#fae8d3" data-text="#33190d"
+          data-accent="#c07a45">
+          <img src="assets/img/products/marshmallow.webp" alt="Marshmallow Melt" loading="lazy" />
+          <h3 class="p-name">Marshmallow Melt</h3>
+          <p class="p-word">Melt</p>
+          <p class="p-category">Kids’ favourite · 51% cacao</p>
+          <p class="p-tagline">Soft. Sweet. Gooey.</p>
+          <p class="p-size">250 ml glass</p>
+          <p class="p-description">A heap of vanilla marshmallows melting slowly into our 51% hot chocolate, under a
+            layer of warm cocoa foam.</p>
+          <p class="p-ingredients">51% cacao, whole milk, vanilla marshmallows.</p>
+        </article>
+        <article data-id="spiced-cinnamon" data-price="310" data-background="#f6dfc6" data-text="#33190d"
+          data-accent="#b0602c">
+          <img src="assets/img/products/cinnamon.webp" alt="Spiced Cinnamon" loading="lazy" />
+          <h3 class="p-name">Spiced Cinnamon</h3>
+          <p class="p-word">Spiced</p>
+          <p class="p-category">Winter special · 85% cacao</p>
+          <p class="p-tagline">Warm. Spiced. Fragrant.</p>
+          <p class="p-size">300 ml glass</p>
+          <p class="p-description">Ceylon cinnamon, star anise and orange peel steeped in milk, then whisked with 85%
+            cacao and crowned with cinnamon-dusted cream.</p>
+          <p class="p-ingredients">85% cacao, whole milk, cinnamon, star anise, orange peel, fresh cream.</p>
+        </article>
+        <article data-id="cookie-crumble" data-price="360" data-background="#f1ddd2" data-text="#33190d"
+          data-accent="#8a4a34">
+          <img src="assets/img/products/cookie.webp" alt="Cookie Crumble" loading="lazy" />
+          <h3 class="p-name">Cookie Crumble</h3>
+          <p class="p-word">Crumble</p>
+          <p class="p-category">Indulgent · 51% cacao</p>
+          <p class="p-tagline">Loaded. Crunchy. Indulgent.</p>
+          <p class="p-size">400 ml cup</p>
+          <p class="p-description">Hot chocolate under a mountain of whipped cream, laced with dark chocolate sauce and
+            showered with golden cookie crumble — dessert in a cup.</p>
+          <p class="p-ingredients">51% cacao, whole milk, cream, cookie crumble, dark chocolate sauce.</p>
+        </article>
+      </div>
+
+      <!-- the showcase itself: filled from the products above -->
+      <h2 class="flavour-showcase__headline" aria-hidden="true"><span class="flavour-showcase__headline-text"></span>
+      </h2>
+      <div class="flavour-showcase__steam" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="flavour-showcase__stage" aria-hidden="true"></div>
+      <div class="flavour-showcase__info" aria-live="polite">
+        <p class="flavour-showcase__cat"></p>
+        <h3 class="flavour-showcase__name"></h3>
+        <p class="flavour-showcase__tagline"></p>
+        <p class="flavour-showcase__desc"></p>
+        <p class="flavour-showcase__size" data-fs-size></p>
+      </div>
+      <div class="flavour-showcase__controls">
+        <div class="flavour-showcase__nav">
+          <button type="button" class="flavour-showcase__arrow" data-fs-prev aria-label="Previous product">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+          </button>
+          <button type="button" class="flavour-showcase__arrow" data-fs-next aria-label="Next product">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </button>
+          <p class="flavour-showcase__counter"><span data-fs-current></span> / <span data-fs-total></span></p>
+        </div>
+        <div class="flavour-showcase__buy">
+          <button type="button" class="flavour-showcase__cta" data-fs-open aria-haspopup="dialog">Details <span
+              aria-hidden="true">↗</span></button>
+          <button type="button" class="flavour-showcase__cta flavour-showcase__cta--solid" data-fs-add
+            data-added="Added ✓"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" />
+              <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+            </svg><span>Add to cart</span></button>
+        </div>
+      </div>
+      <div class="flavour-showcase__thumbs" role="tablist" aria-label="Choose a hot chocolate"></div>
+
+      <dialog class="flavour-showcase__dialog" aria-labelledby="fs-dialog-title">
+        <div class="flavour-showcase__dialog-card">
+          <div class="flavour-showcase__portrait"><img alt="" class="flavour-showcase__portrait-img"></div>
+          <div class="flavour-showcase__dialog-body">
+            <p class="flavour-showcase__dialog-cat"></p>
+            <h3 class="flavour-showcase__dialog-title" id="fs-dialog-title"></h3>
+            <p class="flavour-showcase__dialog-tagline"></p>
+            <p class="flavour-showcase__dialog-desc"></p>
+            <p class="flavour-showcase__dialog-label">Ingredients</p>
+            <p class="flavour-showcase__dialog-ingredients"></p>
+            <div class="flavour-showcase__dialog-buy">
+              <div class="flavour-showcase__qty"><button type="button" data-fs-qty="-1"
+                  aria-label="One less">−</button><output data-fs-qtyv>1</output><button type="button" data-fs-qty="1"
+                  aria-label="One more">+</button></div>
+              <button type="button" class="flavour-showcase__dialog-add" data-fs-dadd data-added="Added ✓"><svg
+                  viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" />
+                  <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
+                </svg><span>Add to cart</span></button>
+            </div>
+          </div>
+          <button type="button" class="flavour-showcase__close" data-fs-close aria-label="Close product details"><svg
+              viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg></button>
+        </div>
+      </dialog>
+    </section>
+
+
+    <!-- ============================================================
+       5. OCCASIONS · stir the cup
+  ============================================================ -->
+    <!-- data-chocolate = the photographed chocolate surface that is stirred between the pictures -->
+    <section class="occ3" id="choc-occasions" data-occ data-chocolate="assets/img/choc-flow.jpg" aria-label="Occasions">
+      <div class="occ3__pin">
+        <div class="occ3__tint" aria-hidden="true"></div>
+        <div class="occ3__words" aria-hidden="true"></div>
+        <div class="occ3__grid wrap">
+          <div class="occ3__copy">
+            <p class="label pill">Recipes</p>
+            <h2 class="h2 occ3__title">A warm cup for <em>every evening</em></h2>
+
+            <!-- THE OCCASIONS — edit here. One <article> = one occasion.
+             img = square photo shown in the cup · data-word = the word around the cup and in the background
+             data-tint = background colour · data-pairs = ids (data-id) of the matching products -->
+            <div class="occ3__infos">
+              <article class="oinfo3" data-word="Evenings" data-tint="#fbe7d1"
+                data-pairs="signature-85, spiced-cinnamon">
+                <img class="oinfo3__photo" src="assets/img/occasions/occ-1.jpg" alt="" loading="lazy" hidden />
+                <p class="oinfo3__num"><span></span> For two</p>
+                <h3 class="h3 oinfo3__name">Winter Evening for Two</h3>
+                <p class="oinfo3__text">Two Signature cups, a plate of sea-salt cookies and the corner table by the
+                  window.</p>
+                <div class="oinfo3__pairs"><small>Pour it with</small></div>
+                <div class="oinfo3__foot">
+                  <div class="oinfo3__price"><small>From</small><strong>₹ 650</strong></div>
+                  <button class="btn btn--dark btn--sm" data-open="enquiry">Plan this <svg class="arr"
+                      viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg></button>
+                </div>
+              </article>
+              <article class="oinfo3" data-word="Celebrate" data-tint="#f8dfd3"
+                data-pairs="cookie-crumble, cocoa-cream">
+                <img class="oinfo3__photo" src="assets/img/occasions/occ-2.jpg" alt="" loading="lazy" hidden />
+                <p class="oinfo3__num"><span></span> Weddings &amp; offices</p>
+                <h3 class="h3 oinfo3__name">Real Cocoa nothing else</h3>
+                <p class="oinfo3__text">Our pour station at your wedding or office — three chocolates, toppings and a
+                  barista.</p>
+                <div class="oinfo3__pairs"><small>Pour it with</small></div>
+                <div class="oinfo3__foot">
+                  <div class="oinfo3__price"><small>From</small><strong>₹ 9,500</strong></div>
+                  <button class="btn btn--dark btn--sm" data-open="enquiry">Plan this <svg class="arr"
+                      viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg></button>
+                </div>
+              </article>
+              <article class="oinfo3" data-word="Gifting" data-tint="#f3e6cc" data-pairs="marshmallow-melt, velvet-51">
+                <img class="oinfo3__photo" src="assets/img/occasions/occ-3.jpg" alt="" loading="lazy" hidden />
+                <p class="oinfo3__num"><span></span> Keepsake tin</p>
+                <h3 class="h3 oinfo3__name">The Gift Tin</h3>
+                <p class="oinfo3__text">Drinking chocolate, a bar and dark drops in a keepsake tin, with a handwritten
+                  card.</p>
+                <div class="oinfo3__pairs"><small>Pour it with</small></div>
+                <div class="oinfo3__foot">
+                  <div class="oinfo3__price"><small>From</small><strong>₹ 1,250</strong></div>
+                  <button class="btn btn--dark btn--sm" data-open="enquiry">Plan this <svg class="arr"
+                      viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg></button>
+                </div>
+              </article>
+            </div>
+            <ol class="occ3__list"></ol>
+          </div>
+          <div class="occ3__stage">
+            <svg class="occ3__ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <path id="occRing" d="M100 100m-92 0a92 92 0 1 1 184 0a92 92 0 1 1 -184 0" />
+              </defs><text>
+                <textPath href="#occRing" textLength="572" lengthAdjust="spacing"></textPath>
+              </text>
+            </svg>
+            <div class="occ3__cup">
+              <i class="occ3__shadow" aria-hidden="true"></i>
+              <img class="occ3__china" src="assets/img/occasions/cup-top.webp" alt="" width="1014" height="1016" />
+              <canvas class="occ3__cv" role="img" aria-label="Occasions, stirred in a cup of hot chocolate"></canvas>
+              <div class="occ3__steam" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="occ3__hint" aria-hidden="true"><svg viewBox="0 0 24 24">
+                  <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+                  <path d="M20.5 3v4.2h-4.2" />
+                </svg>Drag to stir</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+       6. FOOTER · Find Us
+  ============================================================ -->
+    <!-- phone, e-mail and WhatsApp come from the CONTACT block at the top of this file -->
+    <footer class="foot foot--choc" id="choc-find" data-foot="choc">
+      <div class="foot__bg" aria-hidden="true"><img src="assets/img/p/choc-bars.jpg" alt="" loading="lazy"
+          data-px-in="0.12"><i class="foot__glow g1"></i><i class="foot__glow g2"></i></div>
+      <div class="wave wave--foot" aria-hidden="true"></div>
+      <!-- the moving golden ribbon: one <span> = one phrase -->
+      <div class="foot__ribbon">
+        <div class="foot__run">
+          <span>100% pure cacao powder</span>
+          <span>Single origin · Venezuela</span>
+          <span>100% · 85% · 51%</span>
+          <span>Whisked to order</span>
+        </div>
+      </div>
+      <div class="foot__card wrap">
+        <div class="foot__main" data-reveal>
+          <h2 class="foot__say">Stay <em>warm.</em></h2>
+          <div class="foot__act">
+            <button class="fbtn fbtn--solid" data-open="enquiry">Make an enquiry <svg class="arr" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg></button>
+            <a class="fbtn" href="#" data-link="whatsapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6Z" />
+                <path d="M9.2 8.6c.2 2.9 2.9 5.7 6 6l1-1.2-1.9-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-1.9Z" />
+              </svg> WhatsApp</a>
+          </div>
+          <div class="foot__info">
+            <div>
+              <h6>Find Us</h6>
+              <p class="foot__place">HOKKAI, Bengaluru</p>
+              <p class="foot__hours">Pouring today · 4 pm – 11 pm</p>
+            </div>
+            <div>
+              <h6>Say hello</h6><a class="flink js-phone" href="#"></a><a class="flink js-email" href="#"></a>
+            </div>
+          </div>
+        </div>
+        <div class="foot__stack" data-reveal aria-hidden="true">
+          <figure class="foot__polaroid p0"><img src="assets/img/p/choc-cloud.jpg" alt="" loading="lazy">
+            <figcaption>Chocolate Cloud</figcaption>
+          </figure>
+          <figure class="foot__polaroid p1"><img src="assets/img/choc-cup.jpg" alt="" loading="lazy">
+            <figcaption>Signature · 80%</figcaption>
+          </figure>
+          <figure class="foot__polaroid p2"><img src="assets/img/choc-bar.jpg" alt="" loading="lazy">
+            <figcaption>Stone-Ground Bar</figcaption>
+          </figure>
+          <span class="foot__sticker">100%<small>pure cacao</small></span>
+        </div>
+      </div>
+      <div class="foot__base">
+        <div class="foot__bar wrap">
+          <a href="#choc-top" class="foot__logo" data-jump aria-label="HOKKAI — back to top">
+            <img src="assets/img/brand/hokkai-logo-light.png" alt="Hokkai Gelato" width="419" height="200"
+              loading="lazy">
+          </a>
+          <nav class="foot__social" aria-label="HOKKAI elsewhere">
+            <a href="#" target="_blank" rel="noopener" aria-label="Instagram @hokkai.chocolat"><svg viewBox="0 0 24 24"
+                aria-hidden="true">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none" />
+              </svg></a>
+            <a href="#" data-link="whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp"><svg
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6Z" />
+                <path d="M9.2 8.6c.2 2.9 2.9 5.7 6 6l1-1.2-1.9-1-1 .8c-1-.5-1.8-1.3-2.3-2.3l.8-1-1-1.9Z" />
+              </svg></a>
+            <a href="#" data-link="email" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+                <path d="m4.5 7 7.5 6 7.5-6" />
+              </svg></a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=HOKKAI%2C%20Bengaluru" target="_blank"
+              rel="noopener" aria-label="Find us — HOKKAI, Bengaluru"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" />
+                <circle cx="12" cy="10" r="2.4" />
+              </svg></a>
+          </nav>
+          <p class="foot__copy">© <span class="js-year"></span> HOKKAI Chocolat</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- enquiry (centred pop-up, three gentle steps) -->
+  <aside class="panel panel--enquiry" id="enquiry" aria-hidden="true" aria-label="Enquiry" role="dialog">
+    <button class="panel__close" data-close-panel aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg></button>
+    <div class="enq">
+      <div class="enq__side">
+        <div class="enq__photo"><img alt="" class="js-enq-img" src="assets/img/p/choc-cloud.jpg" /></div>
+        <div class="enq__sidein">
+          <p class="enq__brand">HOKKAI <span class="js-enq-sub">Chocolat</span></p>
+          <p class="enq__quote js-enq-quote">“Tell us what you have in mind — a tin for someone special, or hot
+            chocolate for your business.”</p>
+          <ul class="enq__contact">
+            <li><svg viewBox="0 0 24 24">
+                <path
+                  d="M6.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z" />
+              </svg><a class="js-phone" href="#"></a></li>
+            <li><svg viewBox="0 0 24 24">
+                <rect x="3.5" y="5.5" width="17" height="13" rx="2.5" />
+                <path d="m4.5 7 7.5 6 7.5-6" />
+              </svg><a class="js-email" href="#"></a></li>
+            <li><svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="8.5" />
+                <path d="M12 7v5l3.5 2" />
+              </svg><span class="js-hours"></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="enq__main">
+        <div class="enq__head">
+          <p class="label">Enquiry</p>
+          <h3>Say <em>hello.</em></h3>
+          <ol class="enq__steps" aria-hidden="true">
+            <li class="is-on"><b>1</b>Interest</li>
+            <li><b>2</b>Details</li>
+            <li><b>3</b>Message</li>
+          </ol>
+          <div class="enq__progress"><span></span></div>
+        </div>
+        <!-- messages used by this form ({…} is filled in automatically) -->
+        <form class="enquiry" id="enquiryForm" novalidate data-order-text="I'd like to order: {product}"
+          data-question="Tell us a little more" data-missing="Please add your name and phone number."
+          data-thanks="Thank you! We’ll be in touch shortly." data-mail-subject="HOKKAI enquiry — {interest}">
+          <pre id="enquiryMail" hidden>Name: {name}
+Phone: {phone}
+Email: {email}
+Interested in: {interest}
+
+{message}
+Best way to reach me: {via}
+Date: {date}
+City: {city}</pre>
+          <pre id="enquiryWhatsApp" hidden>Hello HOKKAI! I'm {name} — enquiring about {interest}.
+{message}
+Best way to reach me: {via}
+Date: {date}
+City: {city}</pre>
+          <div class="enq__track">
+            <!-- step 1 -->
+            <fieldset class="enq__pane is-on" data-step="0">
+              <legend class="enq__q">What brings you to HOKKAI?</legend>
+              <!-- the choices: <b> = name, <small> = line · last step: data-question = its question,
+                   data-ask = "date", "city" or empty, data-ideas = quick suggestions separated by | -->
+              <div class="chips" role="radiogroup">
+
+                <label class="chip" data-question="Tell us a little more" data-ask=""
+                  data-ideas="A table for two | Drinking chocolate at home | Gift tin | Dairy-free?">
+                  <input type="radio" name="pick" value="Hot Chocolate" />
+                  <span class="chip__in"><svg viewBox="0 0 24 24">
+                      <path d="M5 10h12v4a6 6 0 0 1-12 0v-4Z" />
+                      <path d="M17 11.5h1.5a2.5 2.5 0 0 1 0 5H16.6" />
+                      <path d="M9 3.5c-1 1.2 1 2 0 3.2M13 3.5c-1 1.2 1 2 0 3.2" />
+                    </svg><b>Hot Chocolate</b><small>Cups, bars, drops</small></span>
+                </label>
+                <label class="chip" data-question="When do you need them?" data-ask="date"
+                  data-ideas="Festive hampers | 50+ gift tins | Branded boxes | Client thank-yous">
+                  <input type="radio" name="pick" value="Gifting" />
+                  <span class="chip__in"><svg viewBox="0 0 24 24">
+                      <rect x="3.5" y="9" width="17" height="11.5" rx="1.5" />
+                      <path d="M3.5 13h17M12 9v11.5M12 9c-1.5-4-6-4-6-1.5S12 9 12 9Zm0 0c1.5-4 6-4 6-1.5S12 9 12 9Z" />
+                    </svg><b>Gifting</b><small>Boxes, tins, hampers</small></span>
+                </label>
+                <label class="chip" data-question="Where is your business?" data-ask="city"
+                  data-ideas="Bulk order | Supply for my café | Office pantry | Price list">
+                  <input type="radio" name="pick" value="B2B" />
+                  <span class="chip__in"><svg viewBox="0 0 24 24">
+                      <path d="M4 10.5 5.5 4h13L20 10.5" />
+                      <path
+                        d="M4 10.5h16a2.7 2.7 0 0 1-5.3.5 2.7 2.7 0 0 1-5.4 0 2.7 2.7 0 0 1-5.3-.5ZM5.5 13v7.5h13V13M10 20.5v-4.5h4v4.5" />
+                    </svg><b>B2B</b><small>Cafés, hotels, stores</small></span>
+                </label>
+                <label class="chip" data-question="Tell us a little more" data-ask=""
+                  data-ideas="Collaboration | Press | Careers | Feedback">
+                  <input type="radio" name="pick" value="Something else" />
+                  <span class="chip__in"><svg viewBox="0 0 24 24">
+                      <path d="M4.5 5.5h15v10h-8l-4.5 3.5v-3.5H4.5Z" />
+                      <path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" />
+                    </svg><b>Something else</b><small>Just say hello</small></span>
+                </label>
+              </div>
+              <input type="hidden" name="interest" id="enqInterest" value="Hot Chocolate" />
+            </fieldset>
+            <!-- step 2 -->
+            <fieldset class="enq__pane" data-step="1">
+              <legend class="enq__q">How can we reach you?</legend>
+              <div class="fgrid">
+                <label class="field"><input name="name" required autocomplete="name" placeholder=" " /><span>Your
+                    name</span><i class="field__ok"></i><em class="field__err">Please tell us your name</em></label>
+                <label class="field"><input name="phone" type="tel" required autocomplete="tel" inputmode="tel"
+                    placeholder=" " /><span>Phone number</span><i class="field__ok"></i><em class="field__err">A
+                    10-digit number, please</em></label>
+                <label class="field field--full"><input name="email" type="email" autocomplete="email"
+                    placeholder=" " /><span>Email <small>(optional)</small></span><i class="field__ok"></i><em
+                    class="field__err">That email looks incomplete</em></label>
+              </div>
+              <p class="enq__sub">Best way to reach you</p>
+              <div class="seg" role="radiogroup">
+                <label><input type="radio" name="via" value="Call" checked /><span>Call</span></label>
+                <label><input type="radio" name="via" value="WhatsApp" /><span>WhatsApp</span></label>
+                <label><input type="radio" name="via" value="Email" /><span>Email</span></label>
+              </div>
+            </fieldset>
+            <!-- step 3 -->
+            <fieldset class="enq__pane" data-step="2">
+              <legend class="enq__q js-q3">Tell us a little more</legend>
+              <div class="fgrid enq__extra">
+                <label class="field field--date"><input name="date" type="date"
+                    placeholder=" " /><span>Date</span></label>
+
+                <label class="field field--city"><input name="city" placeholder=" "
+                    autocomplete="address-level2" /><span>City</span></label>
+              </div>
+              <div class="sugg" aria-label="Quick ideas"></div>
+              <label class="field field--full field--area"><textarea name="message" rows="4" id="enqMessage"
+                  maxlength="600" placeholder=" "></textarea><span>Your message</span><b class="field__count">0 /
+                  600</b></label>
+            </fieldset>
+          </div>
+          <div class="enq__nav">
+            <button type="button" class="enq__back" data-back><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6" />
+              </svg>Back</button>
+            <button type="button" class="btn btn--dark enq__next" data-next>Continue <svg class="arr"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg></button>
+            <button type="submit" class="btn btn--dark enq__send">Send enquiry <svg class="arr" viewBox="0 0 24 24"
+                aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg></button>
+          </div>
+          <p class="enquiry__ok" role="status"></p>
+        </form>
+        <div class="enq__done" aria-live="polite">
+          <svg class="enq__tick" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" />
+            <path d="M25 41.5 35.5 52 56 30" />
+          </svg>
+          <h4>Thank you<span class="js-done-name"></span>.</h4>
+          <p>Your enquiry is on its way. We usually reply within a day — sooner if it’s about chocolate.</p>
+          <div class="enq__doneact"><a class="btn btn--dark js-wa" target="_blank" rel="noopener">Chat on
+              WhatsApp</a><button type="button" class="btn btn--light" data-close-panel>Close</button></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+  <!-- checkout (side panel, opened from "Checkout" in the menu bar) — assets/js/cart.js -->
+  <aside class="co" id="checkout" aria-hidden="true" aria-label="Checkout" role="dialog" data-step="0" data-currency="₹"
+    data-order-prefix="HK-" data-delivery-fee="49" data-free-over="799"
+    data-text-left="Add {amount} more for free delivery" data-text-done="You have free delivery ✦" data-text-free="Free"
+    data-text-item="item" data-text-items="items" data-text-total="Total" data-mail-subject="HOKKAI order {id}">
+    <!-- the order message for WhatsApp / e-mail ({…} is filled in; a line is left out when its detail is empty) -->
+    <pre id="orderMessage" hidden>Hello HOKKAI! New order {id}
+
+{items}
+
+Subtotal: {subtotal}
+Delivery: {delivery}
+Total: {total}
+
+Name: {name}
+Phone: {phone}
+Email: {email}
+Address: {address}, {city} – {pin}
+Deliver on: {date} ({slot})
+Payment: {pay}
+Note: {note}</pre>
+    <!-- one line in the bag; picture, name, size and price come from the product -->
+    <template id="bagItem">
+      <li class="co__item">
+        <div class="co__thumb"><img alt="" /></div>
+        <div class="co__meta">
+          <b></b><small></small>
+          <div class="co__qty"><button type="button" data-co-qty="-1"
+              aria-label="One less">−</button><output></output><button type="button" data-co-qty="1"
+              aria-label="One more">+</button></div>
+        </div>
+        <div class="co__right"><strong></strong><button type="button" class="co__rm" data-co-rm>Remove</button></div>
+      </li>
+    </template>
+    <div class="co__head">
+      <div class="co__title">
+        <p class="label">Checkout</p>
+        <h3>Your <em>bag.</em></h3>
+      </div>
+      <button class="co__close" data-co-close aria-label="Close checkout"><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg></button>
+      <ol class="co__steps">
+        <li data-co-step="0" class="is-on is-cur"><b>1</b>Bag</li>
+        <li data-co-step="1"><b>2</b>Details</li>
+        <li data-co-step="2"><b>3</b>Done</li>
+      </ol>
+    </div>
+    <div class="co__body">
+      <!-- 1 · bag -->
+      <section class="co__pane co__pane--bag">
+        <div class="co__empty">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <path d="M20 30h40v10a20 20 0 0 1-40 0Z" />
+            <path d="M60 33h4a7 7 0 0 1 0 14h-6" />
+            <path d="M33 22c-3-3.5 3-5 0-9M40 22c-3-3.5 3-5 0-9M47 22c-3-3.5 3-5 0-9" />
+            <path d="M16 70h48" />
+          </svg>
+          <p><b>Your bag is empty.</b><span>Pick a warm cup from <em>Take home</em>.</span></p>
+          <button type="button" class="btn btn--dark btn--sm" data-co-shop>Browse hot chocolate</button>
+        </div>
+        <ul class="co__list"></ul>
+        <div class="co__freewrap">
+          <p class="co__free"></p>
+          <div class="co__freebar"><span></span></div>
+        </div>
+      </section>
+      <!-- 2 · details -->
+      <form class="co__pane co__pane--form" id="checkoutForm" novalidate>
+        <p class="co__q">Where shall we bring it?</p>
+        <div class="fgrid">
+          <label class="field"><input name="name" required autocomplete="name" placeholder=" " /><span>Full
+              name</span><i class="field__ok"></i><em class="field__err">Please tell us your name</em></label>
+          <label class="field"><input name="phone" type="tel" required autocomplete="tel" inputmode="tel"
+              placeholder=" " /><span>Phone number</span><i class="field__ok"></i><em class="field__err">A 10-digit
+              mobile number</em></label>
+          <label class="field field--full"><input name="email" type="email" autocomplete="email"
+              placeholder=" " /><span>Email <small>(optional)</small></span><i class="field__ok"></i><em
+              class="field__err">That email looks incomplete</em></label>
+          <label class="field field--full"><input name="address" required autocomplete="street-address"
+              placeholder=" " /><span>House / flat, street, area</span><i class="field__ok"></i><em
+              class="field__err">Please add your full address</em></label>
+          <label class="field"><input name="city" required autocomplete="address-level2" placeholder=" "
+              value="Bengaluru" /><span>City</span><i class="field__ok"></i><em class="field__err">Your city,
+              please</em></label>
+          <label class="field"><input name="pin" required autocomplete="postal-code" inputmode="numeric" maxlength="6"
+              placeholder=" " /><span>PIN code</span><i class="field__ok"></i><em class="field__err">6
+              digits</em></label>
+          <label class="field field--date"><input name="date" type="date" placeholder=" " /><span>Delivery
+              date</span></label>
+          <label class="field field--select"><select name="slot">
+              <option>4 pm – 6 pm</option>
+              <option>6 pm – 8 pm</option>
+              <option>8 pm – 10 pm</option>
+            </select><span>Time slot</span></label>
+        </div>
+        <p class="co__sub">Payment</p>
+        <div class="co__pay" role="radiogroup">
+          <label><input type="radio" name="pay" value="UPI on delivery" checked /><span><svg viewBox="0 0 24 24">
+                <path d="M4 7h16v10H4Z" />
+                <path d="M8 12h8M12 9v6" />
+              </svg><b>UPI</b><small>on delivery</small></span></label>
+          <label><input type="radio" name="pay" value="Cash on delivery" /><span><svg viewBox="0 0 24 24">
+                <rect x="3" y="6.5" width="18" height="11" rx="2" />
+                <circle cx="12" cy="12" r="2.6" />
+              </svg><b>Cash</b><small>on delivery</small></span></label>
+          <label><input type="radio" name="pay" value="Card on delivery" /><span><svg viewBox="0 0 24 24">
+                <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+                <path d="M3 10h18M7 15h4" />
+              </svg><b>Card</b><small>on delivery</small></span></label>
+        </div>
+        <label class="field field--full field--area"><textarea name="note" rows="2" maxlength="300"
+            placeholder=" "></textarea><span>Note for us <small>(optional)</small></span></label>
+        <button type="submit" class="sr-only" tabindex="-1">Place order</button>
+      </form>
+      <!-- 3 · done -->
+      <section class="co__pane co__pane--done" aria-live="polite">
+        <svg class="co__tick" viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="36" />
+          <path d="M25 41.5 35.5 52 56 30" />
+        </svg>
+        <h4>Thank you, <span class="js-co-name"></span>!</h4>
+        <p>Order <b class="js-co-id"></b> is ready. Send it to us on WhatsApp (or email) and we’ll confirm your delivery
+          time right away.</p>
+        <ul class="co__sum js-co-sum"></ul>
+        <div class="co__doneact">
+          <a class="btn btn--dark js-co-wa" target="_blank" rel="noopener">Send order on WhatsApp</a>
+          <a class="btn btn--light js-co-mail">Send by email</a>
+        </div>
+      </section>
+    </div>
+    <div class="co__foot">
+      <dl class="co__tot">
+        <div>
+          <dt>Subtotal · <span class="js-co-items">0 items</span></dt>
+          <dd class="js-co-sub">₹ 0</dd>
+        </div>
+        <div>
+          <dt>Delivery</dt>
+          <dd class="js-co-ship">—</dd>
+        </div>
+        <div class="is-total">
+          <dt>Total</dt>
+          <dd class="js-co-total">₹ 0</dd>
+        </div>
+      </dl>
+      <div class="co__act co__act--bag"><button type="button" class="btn btn--dark co__go" data-co-next>Continue to
+          details <svg class="arr" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg></button></div>
+      <div class="co__act co__act--form"><button type="button" class="co__back" data-co-back><svg viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path d="M19 12H5M11 6l-6 6 6 6" />
+          </svg>Bag</button><button type="submit" form="checkoutForm" class="btn btn--dark co__go">Place order · <span
+            class="js-co-total">₹ 0</span></button></div>
+      <div class="co__act co__act--done"><button type="button" class="btn btn--light co__go"
+          data-co-close>Close</button></div>
+    </div>
+  </aside>
+  <p class="cart-toast" id="cartToast" role="status"><svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>Added to your bag <button type="button" data-checkout>Checkout →</button></p>
+  <div class="scrim" id="scrim"></div>
+
+  <!-- scripts: motion, cart and forms only — no text or pictures inside -->
+  <script src="assets/js/page.js"></script>
+  <script src="assets/js/promise.js"></script>
+  <script src="assets/js/process-zoom.js"></script>
+  <script src="assets/js/hero-video.js"></script>
+  <script src="assets/js/flavour-showcase.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/occasions.js"></script>
+  <script src="assets/js/footer.js"></script>
+  <script src="assets/js/sections.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/enquiry.js"></script>
+  <script src="assets/js/ui.js"></script>
+</body>
+
+</html>
