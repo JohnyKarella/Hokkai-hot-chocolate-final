@@ -16,8 +16,8 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
+  height: calc(var(--vh, 1vh) * 100);
+  height: calc(var(--vh, 1vh) * 100);
   min-height: 620px;
   overflow: hidden;
   overflow: clip;
@@ -108,7 +108,7 @@
   position: absolute;
   left: var(--fs-x);
   bottom: var(--fs-b);
-  width: min(52vw, 65vh);
+  width: min(52vw, calc(var(--vh, 1vh) * 65));
   height: 90%;
   transform: translateX(-50%) scale(var(--fs-s));
   transform-origin: 50% 100%;
@@ -221,7 +221,7 @@
   transition: background-color .25s ease, color .25s ease, transform .25s ease;
 }
 
-.flavour-showcase__arrow:hover {
+.flavour-showcase__arrow:hover:where(.can-hover *) {
   background-color: var(--fs-fg) !important;
   color: var(--fs-bg) !important;
 }
@@ -255,7 +255,7 @@
   transition: background-color .25s ease, color .25s ease;
 }
 
-.flavour-showcase__cta:hover {
+.flavour-showcase__cta:hover:where(.can-hover *) {
   background-color: var(--fs-fg) !important;
   color: var(--fs-bg) !important;
 }
@@ -264,7 +264,7 @@
 .flavour-showcase__dialog {
   width: min(420px, calc(100% - 32px));
   max-width: 420px;
-  max-height: 90svh;
+  max-height: calc(var(--vh, 1vh) * 90);
   margin: auto;
   padding: 0;
   border: 0;
@@ -326,7 +326,7 @@
 
 .flavour-showcase__dialog-body {
   margin-top: 22px;
-  max-height: calc(90svh - 105px - 52px - 22px);
+  max-height: calc(calc(var(--vh, 1vh) * 90) - 105px - 52px - 22px);
   overflow-y: auto;
 }
 
