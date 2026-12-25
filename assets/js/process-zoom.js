@@ -19,7 +19,8 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = (n) => String(n).padStart(2, '0');
   const pad3 = (n) => String(n).padStart(3, '0');
-  const FPS = 24;
+  const touch = window.matchMedia('(hover: none)').matches;
+  const GLIDE = 0.24;   // seconds the film takes to catch up with the scroll: bigger = softer
 
   // the film (folders, number of pictures) and where each step begins are written in index.html
   const FLOATS = [
@@ -42,6 +43,11 @@
     }
     start() {
       if (this.started) return; this.started = true;
+      // the page itself comes first
+      const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(() => this.pump0(), { timeout: 1200 }) : setTimeout(() => this.pump0(), 300));
+      if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+    }
+    pump0() {
       const order = [], seen = new Uint8Array(this.count);
       [24, 12, 6, 3, 2, 1].forEach((st) => { for (let i = 0; i < this.count; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
       let next = 0;
@@ -70,6 +76,7 @@
         }
       }
     }
+    cool() { this.bmp.forEach((b) => b && b.close && b.close()); this.bmp.clear(); }
     near(i) {
       i = clamp(Math.round(i), 0, this.count - 1);
       const b = this.bmp.get(i);
@@ -95,6 +102,8 @@
       this.floats = [...sec.querySelectorAll('.pz__float')];
       this.intro = sec.querySelector('.pz__intro');
       this.card = sec.querySelector('.pz__card');
+      this.ring = sec.querySelector('.pz__ring');
+      this.bar = sec.querySelector('.pz__bar');
       this.loadEl = sec.querySelector('.pz__load');
       this.dots = [...sec.querySelectorAll('[data-pz-go]')];
       this.q = (c) => sec.querySelector(c);
@@ -103,14 +112,14 @@
       this.f = this.F.from;            // the playhead (in frames)
       this.fade = null;                // soft cross-fade when the playhead jumps (loop / dot)
       this.soft = 0;                   // how much the rim is softened (follows scroll speed)
-      this.lastY = window.scrollY; this.ys = null;
+      this.lastY = window.scrollY; this.ys = null; this.vy = 0;   // the softened scroll position and its speed
       this.idx = -1; this.active = false; this.near = false;
       this.lastT = performance.now();
       new IntersectionObserver((es) => es.forEach((e) => {
         this.near = e.isIntersecting;
         if (e.isIntersecting) { this.layout(); this.frames.start(); }
       }), { rootMargin: '150% 0px 150% 0px' }).observe(sec);
-      new IntersectionObserver((es) => es.forEach((e) => { this.active = e.isIntersecting; if (e.isIntersecting) { this.layout(); this.lastY = window.scrollY; } }),
+      new IntersectionObserver((es) => es.forEach((e) => { this.active = e.isIntersecting; if (e.isIntersecting) this.snap(); else this.frames.cool(); }),
         { rootMargin: '10% 0px 10% 0px' }).observe(sec);
       this.layout();
     }
@@ -118,12 +127,14 @@
     layout() {
       const vw = this.stage.clientWidth || window.innerWidth, vh = this.stage.clientHeight || window.innerHeight;
       this.vw = vw; this.vh = vh;
+      // phones: how much of the stage lies behind the browser's address bar (--tb in v3.css)
+      this.tb = parseFloat(getComputedStyle(this.stage).paddingBottom) || 0;
+      const sv = vh - this.tb;
       this.mobile = vw <= 860;
       this.portrait = vh > vw;
       this.top = this.sec.getBoundingClientRect().top + window.scrollY;
-      this.len = Math.max(1, this.sec.offsetHeight - window.innerHeight);
-      this.introPx = vh * 0.9;
-      this.docH = document.documentElement.scrollHeight;
+      this.len = Math.max(1, this.sec.offsetHeight - vh);
+      this.introPx = sv * 0.9;
       const head = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--head-h')) || 66;
       const pad = clamp(vw * 0.04, 18, 64);
       // full screen: the film runs edge to edge, right up behind the logo and the menu bar
@@ -132,11 +143,11 @@
       const st = this.sec.style;
       st.setProperty('--fx', fx + 'px'); st.setProperty('--fy', fy + 'px');
       st.setProperty('--fw', fw + 'px'); st.setProperty('--fh', fh + 'px');
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2, 1920 / Math.max(fw, fh));   // sharp enough for the film, never bigger than it needs
       const cw = Math.round(fw * dpr), ch = Math.round(fh * dpr);
       if (this.canvas.width !== cw || this.canvas.height !== ch) { this.canvas.width = cw; this.canvas.height = ch; this.drawn = ''; }
       // the small 16:9 opening window in the middle, and how far it grows to fill the screen
-      this.w0 = this.portrait ? vw * 0.62 : Math.min(vw * 0.3, vh * 0.42 * 16 / 9);
+      this.w0 = this.portrait ? vw * 0.62 : Math.min(vw * 0.3, sv * 0.42 * 16 / 9);
       this.h0 = this.w0 * 9 / 16;
       this.cover = Math.max(vw / this.w0, vh / this.h0);
       this.floats.forEach((f, k) => {
@@ -156,7 +167,7 @@
       if (this.frames !== this.sets[dir]) { this.frames = this.sets[dir]; this.drawn = ''; if (this.near) this.frames.start(); }
     }
 
-    snap() { this.layout(); this.lastY = window.scrollY; this.ys = window.scrollY; }
+    snap() { this.layout(); this.lastY = this.ys = window.scrollY; this.vy = 0; }
 
     wrap(f) { const a = this.F.from, n = this.span; return a + ((((f - a) % n) + n) % n); }
 
@@ -188,7 +199,7 @@
       const c = this.ctx, W = this.canvas.width, H = this.canvas.height;
       const aw = A.naturalWidth || A.width, ah = A.naturalHeight || A.height;   // a decoded bitmap or a plain picture
       const s = Math.max(W / aw, H / ah) * zoom;
-      const w = aw * s, h = ah * s, x = (W - w) / 2, y = (H - h) / 2;
+      const w = aw * s, h = ah * s, x = (W - w) / 2, y = (H - h) / 2 - (this.tb / 2) * (1 - (this.open || 0)) * (H / this.vh);
       c.globalAlpha = alpha; c.drawImage(A, x, y, w, h);
       if (B && B !== A) { c.globalAlpha = alpha * frac; c.drawImage(B, x, y, w, h); }
       c.globalAlpha = 1;
@@ -211,12 +222,17 @@
       const dt = dts * 60;
       this.lastT = now;
       if (!this.active || this.sec.closest('[hidden]') || !this.vw) return;
-      if (document.documentElement.scrollHeight !== this.docH) this.layout();
 
       const y = window.scrollY;
       const dy = y - this.lastY; this.lastY = y;
-      if (this.ys == null) this.ys = y;
-      this.ys += (y - this.ys) * (reduce ? 1 : 1 - Math.pow(1 - 0.095, dt));
+      // one critically damped spring carries the scroll into the film: it eases in, eases out,
+      // never overshoots, and gives the same feel at 60, 90 or 120 Hz
+      if (this.ys == null || reduce) { this.ys = y; this.vy = 0; }
+      const om = 2 / GLIDE, k0 = om * dts, dec = 1 / (1 + k0 + 0.48 * k0 * k0 + 0.235 * k0 * k0 * k0);
+      const gap = this.ys - y, tmp = (this.vy + om * gap) * dts;
+      this.vy = (this.vy - om * tmp) * dec;
+      this.ys = y + (gap + tmp) * dec;
+      if (Math.abs(this.ys - y) < 0.3 && Math.abs(this.vy) < 4) { this.ys = y; this.vy = 0; }
       const rel = this.ys - this.top;
       const e = ease(rel / this.introPx);                 // 0 → 1 through the opening
 
@@ -230,19 +246,20 @@
 
       // softness of the rim follows how fast you scroll
       const target = clamp(Math.abs(dy) / 22);
-      this.soft += (target - this.soft) * (target > this.soft ? 0.25 : 0.05) * dt;
-      this.sec.style.setProperty('--soft', this.soft.toFixed(3));
+      this.soft += (target - this.soft) * Math.min(1, (target > this.soft ? 0.12 : 0.05) * dt);
+      if (this.ring) this.ring.style.opacity = this.soft.toFixed(3);
 
       // the opening: small centre window → its frame; stills fly past
       if (e < 1) {
         const S = 1 + (this.cover - 1) * e;
         const w = Math.min(this.vw, this.w0 * S), h = Math.min(this.vh, this.h0 * S);
-        this.win.style.clipPath = `inset(${((this.vh - h) / 2).toFixed(1)}px ${((this.vw - w) / 2).toFixed(1)}px round ${(26 * (1 - e)).toFixed(1)}px)`;
+        const t0 = clamp((this.vh - h) / 2 - this.tb / 2 * (1 - e), 0, this.vh - h), sx = ((this.vw - w) / 2).toFixed(1);
+        this.win.style.clipPath = `inset(${t0.toFixed(1)}px ${sx}px ${(this.vh - h - t0).toFixed(1)}px ${sx}px round ${(26 * (1 - e)).toFixed(1)}px)`;
       } else if (this.win.style.clipPath !== 'none') this.win.style.clipPath = 'none';
       this.zoom = 1.3 - 0.3 * e;
       this.floats.forEach((fl, k) => {
         const F = (this.portrait ? FLOATS_P : FLOATS)[k], m = 1 + F.m * e;
-        fl.style.transform = `translate(-50%,-50%) translate3d(${(F.x * this.vw * m).toFixed(1)}px,${(F.y * this.vh * m).toFixed(1)}px,0) scale(${m.toFixed(3)})`;
+        fl.style.transform = `translate(-50%,-50%) translate3d(${(F.x * this.vw * m).toFixed(1)}px,${(F.y * (this.vh - this.tb) * m - this.tb / 2 * (1 - e)).toFixed(1)}px,0) scale(${m.toFixed(3)})`;
         fl.style.opacity = (1 - smooth(0.4, 0.8, e)).toFixed(3);
       });
       const io = 1 - smooth(0.04, 0.4, e);
@@ -252,13 +269,13 @@
       const co = smooth(0.75, 1, e);
       this.card.style.opacity = co.toFixed(3);
       this.card.style.visibility = co < 0.01 ? 'hidden' : '';
-      this.sec.style.setProperty('--open', e.toFixed(3));
+      if (this.open !== e) { this.open = e; this.sec.style.setProperty('--open', e.toFixed(3)); }
 
       this.paint();
       const c = this.F.cuts;
       let i = 0; while (i + 1 < c.length && this.f >= c[i + 1] - 1) i++;
       if (i !== this.idx) { this.idx = i; this.setStep(i); }
-      this.sec.style.setProperty('--pp', ((this.f - this.F.from) / this.span).toFixed(4));
+      if (this.bar) this.bar.style.transform = `scaleX(${((this.f - this.F.from) / this.span).toFixed(4)})`;
     }
   }
 
