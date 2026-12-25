@@ -9,6 +9,8 @@
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const touch = window.matchMedia('(hover: none)').matches;
+
   class Sections {
     constructor(world) {
       this.world = world;
@@ -17,6 +19,7 @@
       this.heroWord = this.hero.querySelector('.hero__marquee');
       this.heroCopy = this.hero.querySelector('.hero__copy');
       this.sy = window.scrollY;
+      this.vw = 0; this.vh = 0;
       this.lastT = performance.now();
     }
 
@@ -33,14 +36,16 @@
       const y = window.scrollY;
       this.sy += (y - this.sy) * (reduce ? 1 : 1 - Math.pow(1 - 0.2, dt));
       if (Math.abs(y - this.sy) < 0.2) this.sy = y;
-      const vh = window.innerHeight, vw = window.innerWidth;
+      // (the phone's address bar sliding away changes innerHeight: keep one steady height per screen width)
+      if (this.vw !== window.innerWidth || !touch) { this.vw = window.innerWidth; this.vh = window.innerHeight; }
+      const vh = this.vh;
 
       // hero
       if (this.sy < vh * 1.2) {
         const h = clamp(this.sy / vh);
-        this.heroImg.style.transform = `translate3d(0, ${(h * 16).toFixed(2)}vh, 0) scale(${(1 + h * 0.06).toFixed(4)})`;
-        if (this.heroWord) this.heroWord.style.transform = `translate3d(0, ${(h * 8).toFixed(2)}vh, 0)`;
-        this.heroCopy.style.transform = `translate3d(0, ${(h * -9).toFixed(2)}vh, 0)`;
+        this.heroImg.style.transform = `translate3d(0, ${(h * 0.16 * vh).toFixed(1)}px, 0) scale(${(1 + h * 0.06).toFixed(4)})`;
+        if (this.heroWord) this.heroWord.style.transform = `translate3d(0, ${(h * 0.08 * vh).toFixed(1)}px, 0)`;
+        this.heroCopy.style.transform = `translate3d(0, ${(h * -0.09 * vh).toFixed(1)}px, 0)`;
         this.heroCopy.style.opacity = (1 - smooth(0.1, 0.6, h)).toFixed(3);
       }
 
