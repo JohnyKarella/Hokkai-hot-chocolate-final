@@ -16,6 +16,7 @@
     const max = () => html.scrollHeight - window.innerHeight;
     const clampY = (y) => Math.max(0, Math.min(max(), y));
     function step(now) {
+      if (!running) return;
       const dt = last ? Math.min(3, (now - last) / 16.67) : 1;
       last = now;
       const d = target - cur;
@@ -51,7 +52,30 @@
       if (e.key === 'Home') { e.preventDefault(); to(0); }
       if (e.key === 'End') { e.preventDefault(); to(max()); }
     });
-    return { to, lock(v) { locked = v; }, smooth: fine && !reduce };
+    // a finger on the screen always wins over a glide that is still running
+    window.addEventListener('touchstart', () => { if (running) { running = false; last = 0; cur = target = window.scrollY; } }, { passive: true });
+    // behind an open pop-up or menu the page stays still under a finger; the pop-up's own content still scrolls
+    let tx = 0, ty = 0;
+    const holdStart = (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; };
+    const hold = (e) => {
+      if (e.touches.length > 1 || !e.cancelable) return;      // pinch-zoom stays possible
+      const dx = e.touches[0].clientX - tx, dy = e.touches[0].clientY - ty, side = Math.abs(dx) > Math.abs(dy);
+      for (let n = e.target; n && n !== body && n.nodeType === 1; n = n.parentElement) {
+        const c = getComputedStyle(n);
+        if (side) { if (/auto|scroll/.test(c.overflowX) && n.scrollWidth > n.clientWidth + 1) return; continue; }
+        if (!/auto|scroll/.test(c.overflowY) || n.scrollHeight <= n.clientHeight + 1) continue;
+        if (dy > 0 ? n.scrollTop > 0 : n.scrollTop < n.scrollHeight - n.clientHeight - 1) return;
+      }
+      e.preventDefault();
+    };
+    function lock(v) {
+      if (v === locked) return;
+      locked = v;
+      const f = v ? 'addEventListener' : 'removeEventListener';
+      document[f]('touchstart', holdStart, { passive: true });
+      document[f]('touchmove', hold, { passive: false });
+    }
+    return { to, lock, smooth: fine && !reduce };
   })();
   window.HokkaiScroll = Scroll;
 
@@ -182,6 +206,10 @@
     form.reset();
   });
 
+  /* ---------- sections out of sight stop moving, so the one on screen scrolls smoothly ---------- */
+  const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '15% 0px' });
+  $$('[data-hero], .promise, .flavour-showcase, .occ3, [data-foot]').forEach((el) => rest.observe(el));
+
   /* ---------- main loop ---------- */
   function loop(now) {
     const w = worlds[body.dataset.theme];
@@ -194,13 +222,23 @@
   }
   requestAnimationFrame(loop);
 
-  let rt;
+  // phones send "resize" every time the browser's address bar slides away: nothing has really changed then,
+  // so the page is only measured again when its width does
+  let rt, rw = window.innerWidth;
+  const touch = window.matchMedia('(hover: none)').matches;
   window.addEventListener('resize', () => {
+    if (touch && window.innerWidth === rw) return;
+    rw = window.innerWidth;
     clearTimeout(rt);
     rt = setTimeout(() => {
       const w = worlds[body.dataset.theme];
       w.proc.layout(); w.occ.measure(); w.foot.resize();
     }, 150);
   });
+  // anything that changes the height of the page (late photos, fonts) moves the sections: measure again
+  if ('ResizeObserver' in window) {
+    let rq = 0;
+    new ResizeObserver(() => { cancelAnimationFrame(rq); rq = requestAnimationFrame(() => { const w = worlds[body.dataset.theme]; w.proc.layout(); w.occ.measure(); }); }).observe(body);
+  }
   window.addEventListener('load', () => Object.values(worlds).forEach((w) => { w.proc.layout(); w.occ.measure(); }));
 })();
