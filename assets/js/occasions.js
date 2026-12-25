@@ -70,6 +70,7 @@ void main(){
     constructor(sec) {
       const O = window.HOKKAI[window.HOKKAI.site].occasions;
       this.sec = sec; this.items = O.items; this.choc = O.chocolate; this.n = O.items.length;
+      this.pin = sec.querySelector('.occ3__pin');
       this.cup = sec.querySelector('.occ3__cup');
       this.china = sec.querySelector('.occ3__china');
       this.cv = sec.querySelector('.occ3__cv');
@@ -161,7 +162,7 @@ void main(){
 
     measure() {
       this.top = this.sec.getBoundingClientRect().top + window.scrollY;
-      this.len = Math.max(1, this.sec.offsetHeight - window.innerHeight);
+      this.len = Math.max(1, this.sec.offsetHeight - this.pin.offsetHeight);
       const dpr = Math.min(window.devicePixelRatio || 1, 2), s = Math.round(this.cv.clientWidth * dpr);
       if (!s) return;
       const px = this.gl ? s : Math.min(s, 800);
@@ -171,8 +172,7 @@ void main(){
 
     go(i) {
       const y = this.top + (i / (this.n - 1)) * this.len;
-      window.HokkaiScroll ? window.HokkaiScroll.to(y) : window.scrollTo(0, y);
-      if (window.HokkaiScroll && !window.HokkaiScroll.smooth) window.scrollTo({ top: y, behavior: 'smooth' });
+      window.HokkaiScroll ? window.HokkaiScroll.to(y) : window.scrollTo({ top: y, behavior: 'smooth' });   // one scroll only: two at once pull against each other
     }
 
     // counts up to the price written in index.html, keeping its ₹ sign and any words around it
